@@ -106,19 +106,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "The tool does not replace the craftsman. It multiplies him."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Vibe coding hands the hammer to a toddler. Agentic coding hands it to a trained carpenter.
 </div>
 
 </div>
+
+---
 
 layout: center
 
@@ -220,19 +224,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "The LLM is the brain. The agent is the body."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 You state what you want in natural language. The LLM parses words into a structured goal.
 </div>
 
 </div>
+
+---
 
 layout: center
 
@@ -625,19 +633,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "A blueprint is cheaper than a rebuild."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Define your modules, boundaries, and contracts before the AI writes a single line. The spec is your blueprint.
 </div>
 
 </div>
+
+---
 
 # Starting a New Project: The Right Questions
 
@@ -718,19 +730,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "Clarity is the cheapest form of speed."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 A well-written PRD eliminates ambiguity. The agent knows exactly what to build — no guessing, no rework.
 </div>
 
 </div>
+
+---
 
 # What Is a PRD and Why It Matters for Agents
 
@@ -806,19 +822,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "Context is not a nice-to-have. It is infrastructure."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 AGENTS.md and CLAUDE.md are as critical as your CI/CD pipeline. Without them, every session starts from zero.
 </div>
 
 </div>
+
+---
 
 # AGENTS.md — What Goes In It
 
@@ -1043,19 +1063,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "The spec is not paperwork. The spec IS the work."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Every feature begins as a spec file. The code is the output, not the starting point.
 </div>
 
 </div>
+
+---
 
 # What Is OpenSpec?
 
@@ -1347,19 +1371,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "You don't demolish a bridge while cars are crossing it."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Legacy projects need the Strangler Fig pattern — new code alongside old, never replacing it all at once.
 </div>
 
 </div>
+
+---
 
 # Legacy Projects: The Challenge
 
@@ -1469,19 +1497,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "Small tasks finish. Big tasks drift."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Atomic tasks preserve context. One task, one session, one commit. Context never gets lost.
 </div>
 
 </div>
+
+---
 
 # Why Context Gets Lost (and How to Prevent It)
 
@@ -1579,19 +1611,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "Automate the scaffolding. Own the architecture."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 GitHub CLI turns your TASKS.md into a project board. PMs stop writing issues manually.
 </div>
 
 </div>
+
+---
 
 # From TASKS.md to GitHub Projects
 
@@ -1708,19 +1744,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "Speed without discipline is not engineering."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 AI coding agents make development 10× faster. Without process, that speed produces broken code, lost context, and runaway cost.
 </div>
 
 </div>
+
+---
 
 # Anti-Patterns to Avoid (1/2)
 
@@ -1803,19 +1843,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "A working demo is worth a thousand slides."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 Watch the full pipeline execute in real time — from idea to deployed feature.
 </div>
 
 </div>
+
+---
 
 layout: center
 
@@ -1879,19 +1923,23 @@ layout: section
 
 ---
 
-layout: center
+layout: quote
 
-<div class="text-center">
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
-<div class="text-3xl text-white font-semibold mb-6">
+<div class="text-6xl text-blue-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
 "The process is the product."
 </div>
 
-<div class="text-gray-400 text-lg">
+<div class="text-gray-400 text-lg mt-4">
 A repeatable workflow outlasts any single tool. Ship faster, every time, without cutting corners.
 </div>
 
 </div>
+
+---
 
 # New Project: Plan Phase
 
