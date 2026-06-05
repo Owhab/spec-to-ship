@@ -28,9 +28,13 @@ mdc: true
 Welcome everyone! Introduce yourself. Set expectations: this is a workshop, not a lecture. Audience will participate in a live build later.
 -->
 
----
+<!--
+Welcome everyone! Introduce yourself. Set expectations: this is a workshop, not a lecture.
+-->
 
+---
 layout: center
+---
 
 # Who Is This Workshop For?
 
@@ -60,9 +64,13 @@ layout: center
 Emphasize: this workflow works regardless of stack. The key is the PROCESS, not the specific tools. Ask the room: 'Raise your hand if you're backend, frontend, mobile, or PM/design.'
 -->
 
----
+<!--
+Emphasize: this workflow works regardless of stack. Ask the room to raise hands by role.
+-->
 
+---
 layout: center
+---
 
 # What We'll Cover Today
 
@@ -108,9 +116,13 @@ layout: center
 Walk through the agenda quickly. Point out the live build at the end — that's the payoff. Mention: 'We've added a new section on how AI agents actually work under the hood.'
 -->
 
----
+<!--
+Walk through the agenda. Mention the live build at the end and the new AI Agent Internals section.
+-->
 
+---
 layout: section
+---
 
 # Chapter 1
 
@@ -120,9 +132,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -142,9 +158,13 @@ Vibe coding hands the hammer to a toddler. Agentic coding hands it to a trained 
 Let this quote land. The tool doesn't replace you — it multiplies your output. This is the core thesis of the entire workshop.
 -->
 
----
+<!--
+Let this quote land. The tool doesn't replace you — it multiplies your output.
+-->
 
+---
 layout: center
+---
 
 # What Is Vibe Coding?
 
@@ -180,6 +200,10 @@ layout: center
 Read the Karpathy quote. Ask: 'Who has done this? Just described what you want and accepted whatever the AI produced?' Most hands will go up.
 -->
 
+<!--
+Read the Karpathy quote. Ask who's done this — most hands go up.
+-->
+
 ---
 
 # Vibe Coding vs Agentic Coding
@@ -208,9 +232,13 @@ Read the Karpathy quote. Ask: 'Who has done this? Just described what you want a
 This chapter sets the stage. Most people in the room have tried vibe coding — it's relatable. The goal is to show them there's a better way.
 -->
 
----
+<!--
+This chapter sets the stage. Most people have tried vibe coding — it's relatable.
+-->
 
+---
 layout: center
+---
 
 # The Real Shift
 
@@ -244,9 +272,13 @@ layout: center
 The before/after graphic. Your value moves from typing code to designing systems. This is the career-level insight.
 -->
 
----
+<!--
+Before/after. Your value moves from typing code to designing systems.
+-->
 
+---
 layout: section
+---
 
 # Chapter 2
 
@@ -258,9 +290,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -280,9 +316,13 @@ You state what you want in natural language. The LLM parses words into a structu
 This is the simplest model of an AI agent. The LLM thinks, the harness acts. Everything else is detail.
 -->
 
----
+<!--
+The simplest model: LLM thinks, harness acts. Everything else is detail.
+-->
 
+---
 layout: center
+---
 
 # Anatomy of an AI Coding Agent
 
@@ -307,9 +347,13 @@ graph TD
 Walk through the Mermaid diagram: User → Harness → Model → Tools → back to User. Point out: the harness is the central coordinator, not the model.
 -->
 
----
+<!--
+Walk the diagram: User → Harness → Model → Tools.
+-->
 
+---
 layout: center
+---
 
 # Agent Components
 
@@ -340,9 +384,13 @@ layout: center
 Four components, four colors. Model (green, brain), Harness (blue, coordinator), System Prompt (yellow, constitution), Tools (purple, hands). OpenCode and Claude Code are harnesses.
 -->
 
----
+<!--
+Four components, four colors. OpenCode and Claude Code are harnesses.
+-->
 
+---
 layout: section
+---
 
 # How Models Work
 
@@ -350,9 +398,13 @@ layout: section
 This section demystifies the LLM. Keep it accessible — no ML background needed. The key concept: the model is a prediction engine, one token at a time.
 -->
 
----
+<!--
+Demystify the LLM. Model = prediction engine, one token at a time.
+-->
 
+---
 layout: center
+---
 
 # What Is a Model?
 
@@ -380,9 +432,13 @@ layout: center
 The model in one sentence: a prediction engine. 'Given everything I've seen, what token comes next?' Tokenization, context window, autoregressive — three pillars.
 -->
 
----
+<!--
+Prediction engine: 'what token comes next?' Three pillars.
+-->
 
+---
 layout: center
+---
 
 # Tokenization: Text → Tokens
 
@@ -409,9 +465,13 @@ Tokens: ["Ref", "actor", " the", " auth", " module", " to", " use", " J", "WT"]
 Show the concrete example. 'What is the capital of France?' = 7 tokens. 'Refactor the auth module to use JWT' = 9 tokens. Tokens ≠ words. This matters for cost and context.
 -->
 
----
+<!--
+7 tokens vs 9 tokens. Tokens ≠ words. Matters for cost.
+-->
 
+---
 layout: center
+---
 
 # Context Window: The Model's Memory
 
@@ -438,9 +498,13 @@ layout: center
 Compare model context windows. GPT-4o 128K, Claude 200K, Gemini 1M. Trade-off: more context = slower + more expensive. The harness manages this via AGENTS.md and summarization.
 -->
 
----
+<!--
+Compare windows. Trade-off: more = slower + expensive.
+-->
 
+---
 layout: center
+---
 
 # Inference: How a Model Generates
 
@@ -467,9 +531,13 @@ sequenceDiagram
 The inference loop: tokens in → transformer layers → probability distribution → sample next token → repeat. This runs hundreds/thousands of times per response. That's why inference dominates latency.
 -->
 
----
+<!--
+Loop runs 100s-1000s of times. That's why inference dominates.
+-->
 
+---
 layout: section
+---
 
 # How the Harness Works
 
@@ -477,9 +545,13 @@ layout: section
 The harness is the secret sauce. It's what turns a raw LLM into an AI coding agent. State management, prompt assembly, tool execution — this is where the magic happens.
 -->
 
----
+<!--
+The secret sauce. Turns raw LLM into AI coding agent.
+-->
 
+---
 layout: center
+---
 
 # What Is a Harness?
 
@@ -514,9 +586,13 @@ layout: center
 Harness responsibilities: manages state, assembles prompts, parses output, executes tools. OpenCode and Claude Code are different harness implementations — same pattern.
 -->
 
----
+<!--
+Harness responsibilities: state, prompts, parsing, tools.
+-->
 
+---
 layout: center
+---
 
 # Harness Architecture
 
@@ -554,9 +630,13 @@ graph TB
 Walk the Mermaid diagram. Harness sits between User and Model. It connects to System Prompt, Conversation History, Tool Registry, and Model API Client.
 -->
 
----
+<!--
+Walk the diagram. Harness = central coordinator.
+-->
 
+---
 layout: center
+---
 
 # The Tool Calling Loop
 
@@ -589,9 +669,13 @@ sequenceDiagram
 The agentic cycle: model requests tool → harness validates → executes → appends result → model continues. The safety layer: permission check, sandboxing, timeouts.
 -->
 
----
+<!--
+Agentic cycle + safety layer: permission, sandbox, timeout.
+-->
 
+---
 layout: center
+---
 
 # Prompt Assembly: What the Model Actually Sees
 
@@ -622,9 +706,13 @@ layout: center
 The iceberg metaphor. Your one-line prompt is 500 tokens. The system prompt is 8K. Tool definitions 2K. History 15K. Total: ~25K tokens. The harness assembles this every turn.
 -->
 
----
+<!--
+Iceberg metaphor. Your prompt is just the tip.
+-->
 
+---
 layout: section
+---
 
 # What Happens When You Press Enter
 
@@ -632,9 +720,13 @@ layout: section
 The grand finale of Ch 2. Trace the full lifecycle. This concrete trace makes everything abstract become real. The audience should leave understanding exactly what happens.
 -->
 
----
+<!--
+Grand finale of Ch 2. Full lifecycle trace.
+-->
 
+---
 layout: center
+---
 
 # Message Lifecycle: End to End
 
@@ -666,9 +758,13 @@ sequenceDiagram
 Walk through the 6 steps slowly. Each step has a number. Point to the Mermaid diagram: User → UI → Harness → Model → Tools → back. This is the complete trace.
 -->
 
----
+<!--
+6 steps. Walk slowly through each one.
+-->
 
+---
 layout: center
+---
 
 # Concrete Example: "Refactor auth to use JWT"
 
@@ -698,9 +794,13 @@ sequenceDiagram
 Make it real. 'Refactor auth to use JWT' — show the actual tool calls, file reads, file writes. The model reads 3 files, writes 2, produces a summary. This is what happens EVERY time.
 -->
 
----
+<!--
+Make it real. 'Refactor auth to JWT' — actual tool calls.
+-->
 
+---
 layout: center
+---
 
 # Where Does the Time Go?
 
@@ -727,9 +827,13 @@ layout: center
 The latency breakdown. Model inference = 65% (4 seconds). Streaming masks this — tokens appear gradually. Key insight: the model is the bottleneck, not tools or network.
 -->
 
----
+<!--
+65% model inference. Streaming masks the wait.
+-->
 
+---
 layout: section
+---
 
 # Chapter 3
 
@@ -739,9 +843,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -759,6 +867,10 @@ Define your modules, boundaries, and contracts before the AI writes a single lin
 
 <!--
 Architecture before code. Always. The cost of a rebuild is 10x the cost of upfront design.
+-->
+
+<!--
+Architecture before code. Always. Rebuild costs 10x upfront design.
 -->
 
 ---
@@ -793,6 +905,10 @@ Architecture before code. Always. The cost of a rebuild is 10x the cost of upfro
 
 <!--
 These questions prevent chaos. Before ANY prompt, answer these. The answers become your AGENTS.md.
+-->
+
+<!--
+These questions prevent chaos. Answers become AGENTS.md.
 -->
 
 ---
@@ -840,9 +956,13 @@ These questions prevent chaos. Before ANY prompt, answer these. The answers beco
 Three pillars: data layer, API layer, architecture. These decisions are encoded in AGENTS.md so the agent never has to guess.
 -->
 
----
+<!--
+Three pillars: data, API, architecture. Encoded in AGENTS.md.
+-->
 
+---
 layout: section
+---
 
 # Chapter 4
 
@@ -852,9 +972,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -872,6 +996,10 @@ A well-written PRD eliminates ambiguity. The agent knows exactly what to build �
 
 <!--
 Ambiguity is the enemy of AI agents. A clear PRD = predictable output. Vague PRD = vibe coding in disguise.
+-->
+
+<!--
+Ambiguity is the enemy of AI agents. Clear PRD = predictable output.
 -->
 
 ---
@@ -912,6 +1040,10 @@ Ambiguity is the enemy of AI agents. A clear PRD = predictable output. Vague PRD
 The PRD is the anchor document. Without it, the agent defines the feature (dangerous). With it, YOU define the feature, the agent executes.
 -->
 
+<!--
+PRD is the anchor. Without it, the agent defines the feature.
+-->
+
 ---
 
 # PRD → Architecture → Tasks: The Pipeline
@@ -946,9 +1078,13 @@ IDEA
 The pipeline visual. Walk left to right: Idea → Brief → PRD → Architecture → AGENTS.md → TASKS.md → Agent → PR → Deploy. Each step has a specific output file.
 -->
 
----
+<!--
+Pipeline visual. Each step has a specific output file.
+-->
 
+---
 layout: section
+---
 
 # Chapter 5
 
@@ -960,9 +1096,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -980,6 +1120,10 @@ AGENTS.md and CLAUDE.md are as critical as your CI/CD pipeline. Without them, ev
 
 <!--
 AGENTS.md is infrastructure. Like your database, like your CI/CD. Without it, every agent session starts from scratch.
+-->
+
+<!--
+AGENTS.md is infrastructure. Like your database, like your CI/CD.
 -->
 
 ---
@@ -1028,6 +1172,10 @@ AGENTS.md is infrastructure. Like your database, like your CI/CD. Without it, ev
 Key points to emphasize on this slide. Connect to the overall workshop narrative: Spec → Architecture → Tasks → Execute → Ship.
 -->
 
+<!--
+Emphasize key points. Connect to workshop narrative.
+-->
+
 ---
 
 # AGENTS.md — Rules for Writing
@@ -1051,6 +1199,10 @@ Key points to emphasize on this slide. Connect to the overall workshop narrative
 
 <!--
 The onboarding doc analogy. A new engineer who forgets everything overnight — that's the agent. AGENTS.md is what they read first.
+-->
+
+<!--
+Onboarding doc analogy. Engineer who forgets overnight.
 -->
 
 ---
@@ -1094,6 +1246,10 @@ The onboarding doc analogy. A new engineer who forgets everything overnight — 
 Difference between AGENTS.md (universal) and CLAUDE.md (Claude-specific). Behaviors, permissions, hooks. Show the template.
 -->
 
+<!--
+Difference: AGENTS.md (universal) vs CLAUDE.md (Claude-specific).
+-->
+
 ---
 
 # Claude Code Hooks
@@ -1132,6 +1288,10 @@ Difference between AGENTS.md (universal) and CLAUDE.md (Claude-specific). Behavi
 Hooks = automation. PreToolUse, PostToolUse, Stop, Notification. The PostToolUse example auto-runs lint on file writes. Power user feature.
 -->
 
+<!--
+Hooks = automation. PostToolUse auto-runs lint.
+-->
+
 ---
 
 # MCP — Model Context Protocol
@@ -1156,6 +1316,10 @@ Hooks = automation. PreToolUse, PostToolUse, Stop, Notification. The PostToolUse
 
 <!--
 MCP = agents connecting to external tools. Postgres, GitHub, filesystem, browser. This is how agents go beyond code generation into actual operations.
+-->
+
+<!--
+MCP = agents connecting to external tools.
 -->
 
 ---
@@ -1194,6 +1358,10 @@ MCP = agents connecting to external tools. Postgres, GitHub, filesystem, browser
 Show the JSON config. Point out: it's just a command + args. The agent can now query your database, create GitHub issues, browse the web.
 -->
 
+<!--
+Just command + args. Agent can query DB, create issues.
+-->
+
 ---
 
 # Subagents — Parallelizing Work
@@ -1225,9 +1393,13 @@ Show the JSON config. Point out: it's just a command + args. The agent can now q
 Subagents = parallelization. One orchestrator agent delegates to subagents. Like assigning different modules to different engineers simultaneously.
 -->
 
----
+<!--
+Subagents = parallelization. Like assigning to multiple engineers.
+-->
 
+---
 layout: section
+---
 
 # Chapter 6
 
@@ -1237,9 +1409,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -1257,6 +1433,10 @@ Every feature begins as a spec file. The code is the output, not the starting po
 
 <!--
 The mindshift: specs aren't bureaucracy, they're the INPUT. The spec IS the work. Code is just the output.
+-->
+
+<!--
+The mindshift: specs aren't bureaucracy, they're the INPUT.
 -->
 
 ---
@@ -1326,6 +1506,10 @@ The mindshift: specs aren't bureaucracy, they're the INPUT. The spec IS the work
 OpenSpec is the structured workflow on top of any agent. Spec → Review → Execute → Done. The spec stays in the repo as documentation.
 -->
 
+<!--
+OpenSpec = structured workflow on top of any agent.
+-->
+
 ---
 
 # Installing & Setting Up OpenSpec
@@ -1363,6 +1547,10 @@ your-project/
 Key points to emphasize on this slide. Connect to the overall workshop narrative: Spec → Architecture → Tasks → Execute → Ship.
 -->
 
+<!--
+Emphasize key points. Connect to workshop narrative.
+-->
+
 ---
 
 # OpenSpec Configuration
@@ -1395,6 +1583,10 @@ agent:
 
 <!--
 The config.yml ties everything together: project name, stack, conventions, agent context files, test/lint commands. One config file controls the workflow.
+-->
+
+<!--
+config.yml ties everything together.
 -->
 
 ---
@@ -1432,6 +1624,10 @@ Allow users to register, login, and manage sessions securely.
 Key points to emphasize on this slide. Connect to the overall workshop narrative: Spec → Architecture → Tasks → Execute → Ship.
 -->
 
+<!--
+Emphasize key points. Connect to workshop narrative.
+-->
+
 ---
 
 # Feature Spec: Acceptance & Edge Cases
@@ -1463,6 +1659,10 @@ Key points to emphasize on this slide. Connect to the overall workshop narrative
 
 <!--
 Acceptance criteria must be SPECIFIC. 'Passwords hashed with bcrypt cost 12', 'Token expires in 15 minutes'. Vague AC = unpredictable output.
+-->
+
+<!--
+AC must be specific. Vague AC = unpredictable output.
 -->
 
 ---
@@ -1502,6 +1702,10 @@ git commit + PR                  ← Spec file committed alongside code
 
 <!--
 The full OpenSpec pipeline. Each step has a CLI command. openspec new → edit → review → execute → done → commit. Show them the rhythm.
+-->
+
+<!--
+Full pipeline. Each step has a CLI command.
 -->
 
 ---
@@ -1569,9 +1773,13 @@ The full OpenSpec pipeline. Each step has a CLI command. openspec new → edit �
 Concrete examples for Laravel and Next.js. Show that the spec format works across stacks. Backend spec = API + business logic + AC. Frontend spec = components + state + AC.
 -->
 
----
+<!--
+Concrete examples for Laravel and Next.js.
+-->
 
+---
 layout: section
+---
 
 # Chapter 7
 
@@ -1581,9 +1789,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -1601,6 +1813,10 @@ Legacy projects need the Strangler Fig pattern — new code alongside old, never
 
 <!--
 Strangler Fig in one sentence. New code alongside old. Never replace everything at once.
+-->
+
+<!--
+Strangler Fig in one sentence. New code alongside old.
 -->
 
 ---
@@ -1639,6 +1855,10 @@ Strangler Fig in one sentence. New code alongside old. Never replace everything 
 The danger zone. Agent doesn't know what 'normal' looks like. No tests = no safety net. 'Refactor the codebase' is the most dangerous prompt you can give.
 -->
 
+<!--
+Danger zone. 'Refactor the codebase' is the most dangerous prompt.
+-->
+
 ---
 
 # Legacy Architecture — Step 1: Codebase Audit
@@ -1661,6 +1881,10 @@ Do not modify any files.
 
 <!--
 Audit first. Ask the agent to READ and DOCUMENT, not modify. The output is ARCHITECTURE_EXISTING.md — a map of what exists before you change anything.
+-->
+
+<!--
+Audit first. Agent reads and documents, never modifies.
 -->
 
 ---
@@ -1694,6 +1918,10 @@ This project is being incrementally modernized.
 Define boundaries explicitly. Do Not Touch list, new code paths, module map. These constraints go in AGENTS.md and apply to every agent session.
 -->
 
+<!--
+Define boundaries. Do Not Touch list, new code paths.
+-->
+
 ---
 
 # Legacy Architecture — Step 3: Strangler Fig
@@ -1719,9 +1947,13 @@ openspec new feature modernize-product-listing
 Key points to emphasize on this slide. Connect to the overall workshop narrative: Spec → Architecture → Tasks → Execute → Ship.
 -->
 
----
+<!--
+Emphasize key points. Connect to workshop narrative.
+-->
 
+---
 layout: section
+---
 
 # Chapter 8
 
@@ -1731,9 +1963,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -1751,6 +1987,10 @@ Atomic tasks preserve context. One task, one session, one commit. Context never 
 
 <!--
 The atomic task principle. Context is bounded by task size. Small = safe. Big = drift.
+-->
+
+<!--
+Atomic task principle. Context bounded by task size.
 -->
 
 ---
@@ -1782,6 +2022,10 @@ The atomic task principle. Context is bounded by task size. Small = safe. Big = 
 
 <!--
 The problem: long sessions, giant tasks, no written spec, no AGENTS.md. The fix: AGENTS.md at session start, atomic tasks, commit after every task.
+-->
+
+<!--
+Problem: long sessions, giant tasks. Fix: AGENTS.md, atomic tasks.
 -->
 
 ---
@@ -1822,6 +2066,10 @@ Add full-text search to GET /api/v1/products?q=
 Show the TASK-07 template. Context block, goal, files to modify, acceptance criteria. This is what every task should look like before the agent starts.
 -->
 
+<!--
+TASK-07 template. Context, goal, files, AC.
+-->
+
 ---
 
 # Generating Tasks from PRD with Claude
@@ -1853,9 +2101,13 @@ Output format: Markdown with checkboxes. Each task is a ## heading.
 The prompt to generate TASKS.md. Show them: you give Claude the PRD and ARCHITECTURE.md, it generates the task list. Review before executing.
 -->
 
----
+<!--
+Give Claude PRD + Architecture, get TASKS.md.
+-->
 
+---
 layout: section
+---
 
 # Chapter 9
 
@@ -1865,9 +2117,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -1885,6 +2141,10 @@ GitHub CLI turns your TASKS.md into a project board. PMs stop writing issues man
 
 <!--
 PMs: you don't write issues. You define the TASKS.md, and the CLI automates the rest. Focus on architecture, not ticket creation.
+-->
+
+<!--
+PMs: you define TASKS.md, CLI automates the rest.
 -->
 
 ---
@@ -1910,6 +2170,10 @@ PMs: you don't write issues. You define the TASKS.md, and the CLI automates the 
 
 <!--
 This is for the PMs in the room. Show them they don't need to write issues manually anymore. The agent generates TASKS.md, CLI converts to GitHub Issues.
+-->
+
+<!--
+For the PMs. They don't need to write issues manually anymore.
 -->
 
 ---
@@ -1948,6 +2212,10 @@ gh project item-list
 Key points to emphasize on this slide. Connect to the overall workshop narrative: Spec → Architecture → Tasks → Execute → Ship.
 -->
 
+<!--
+Emphasize key points. Connect to workshop narrative.
+-->
+
 ---
 
 # Automating Issue Creation — Task Mapping
@@ -1979,6 +2247,10 @@ declare -A TASKS=(
 This is for the PMs in the room. Show them they don't need to write issues manually anymore. The agent generates TASKS.md, CLI converts to GitHub Issues.
 -->
 
+<!--
+For the PMs. They don't need to write issues manually anymore.
+-->
+
 ---
 
 # Automating Issue Creation — Loop Logic
@@ -2008,9 +2280,13 @@ done
 The loop that creates all issues. Iterates over TASKS array, creates gh issues, adds to project. One command populates the entire sprint board.
 -->
 
----
+<!--
+One command populates the entire sprint board.
+-->
 
+---
 layout: section
+---
 
 # Chapter 10
 
@@ -2022,9 +2298,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -2042,6 +2322,10 @@ AI coding agents make development 10× faster. Without process, that speed produ
 
 <!--
 The core warning of the workshop. Speed without process = chaos. Process without speed = bureaucracy. Find the balance.
+-->
+
+<!--
+Core warning: speed without process = chaos.
 -->
 
 ---
@@ -2070,6 +2354,10 @@ The core warning of the workshop. Speed without process = chaos. Process without
 This chapter is crowd favorite — everyone recognizes at least one anti-pattern they've committed. Use a conversational tone. Ask: 'Which of these have you done?'
 -->
 
+<!--
+Crowd favorite. Ask: 'Which of these have you done?'
+-->
+
 ---
 
 # Anti-Patterns to Avoid (2/2)
@@ -2094,6 +2382,10 @@ This chapter is crowd favorite — everyone recognizes at least one anti-pattern
 
 <!--
 This chapter is crowd favorite — everyone recognizes at least one anti-pattern they've committed. Use a conversational tone. Ask: 'Which of these have you done?'
+-->
+
+<!--
+Crowd favorite. Ask: 'Which of these have you done?'
 -->
 
 ---
@@ -2127,9 +2419,13 @@ This chapter is crowd favorite — everyone recognizes at least one anti-pattern
 This chapter is crowd favorite — everyone recognizes at least one anti-pattern they've committed. Use a conversational tone. Ask: 'Which of these have you done?'
 -->
 
----
+<!--
+Crowd favorite. Ask: 'Which of these have you done?'
+-->
 
+---
 layout: section
+---
 
 # Chapter 11
 
@@ -2141,9 +2437,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -2163,9 +2463,13 @@ Watch the full pipeline execute in real time — from idea to deployed feature.
 Actions speak louder. The live build proves the methodology works. Don't just talk about it — show it.
 -->
 
----
+<!--
+Actions speak louder. The live build proves the methodology.
+-->
 
+---
 layout: center
+---
 
 # 🎯 Live Build Session
 
@@ -2202,9 +2506,13 @@ layout: center
 Build energy! This is the climax of the workshop. Ask the audience to suggest app ideas. Pick one, then execute the full pipeline live. Be transparent about what's happening.
 -->
 
----
+<!--
+Build energy! Ask audience for app ideas. Pick one demoable in 10-15 min.
+-->
 
+---
 layout: center
+---
 
 # The Live Build Checklist
 
@@ -2225,9 +2533,13 @@ layout: center
 Build energy! This is the climax of the workshop. Ask the audience to suggest app ideas. Pick one, then execute the full pipeline live. Be transparent about what's happening.
 -->
 
----
+<!--
+Build energy! Ask audience for app ideas. Pick one demoable in 10-15 min.
+-->
 
+---
 layout: section
+---
 
 # Chapter 12
 
@@ -2237,9 +2549,13 @@ layout: section
 Transition to next section. Give the audience a moment to absorb the chapter title before moving to content.
 -->
 
----
+<!--
+Transition. Give audience a moment to absorb the chapter title.
+-->
 
+---
 layout: quote
+---
 
 <div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
@@ -2257,6 +2573,10 @@ A repeatable workflow outlasts any single tool. Ship faster, every time, without
 
 <!--
 The closing thought. Tools change. Models improve. The PROCESS is what compounds.
+-->
+
+<!--
+Closing thought. Tools change. Process compounds.
 -->
 
 ---
@@ -2287,6 +2607,10 @@ The closing thought. Tools change. Models improve. The PROCESS is what compounds
 Steps 1-6: the plan phase. Everything BEFORE the first line of code. PRD → Architecture → AGENTS.md → Config → TASKS.md. This is the setup that makes execution predictable.
 -->
 
+<!--
+Steps 1-6: plan phase. Everything before first line of code.
+-->
+
 ---
 
 # New Project: Execute & Ship
@@ -2309,6 +2633,10 @@ Steps 1-6: the plan phase. Everything BEFORE the first line of code. PRD → Arc
 
 <!--
 Steps 7-9: execute and ship. GitHub Issues → Agent execution → Commit → PR → Review → Merge → Deploy. The rhythm of development.
+-->
+
+<!--
+Steps 7-9: execute and ship. The development rhythm.
 -->
 
 ---
@@ -2355,9 +2683,13 @@ Steps 7-9: execute and ship. GitHub Issues → Agent execution → Commit → PR
 Reference slide. They can screenshot this. Agentic tools, context files, infrastructure, resources with URLs. The workshop toolbox.
 -->
 
----
+<!--
+Reference slide. They can screenshot this.
+-->
 
+---
 layout: center
+---
 
 # Key Takeaways
 
@@ -2388,10 +2720,15 @@ layout: center
 The four pillars. Each one is a chapter in the workshop. Ask them to remember just these four things if they forget everything else.
 -->
 
+<!--
+Four pillars. Ask them to remember these four things.
+-->
+
 ---
 
 layout: center
 class: text-center
+---
 
 # Q&A
 
@@ -2417,3 +2754,7 @@ class: text-center
 <div class="mt-12 text-gray-500 text-sm">
   Spec to Ship — Agentic Software Engineering Workshop · Coder71 Limited
 </div>
+
+<!--
+Open floor. Common questions: team adoption, security, CI/CD integration.
+-->
