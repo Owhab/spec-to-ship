@@ -1,0 +1,1473 @@
+---
+theme: seriph
+colorSchema: dark
+background: https://cover.sli.dev
+title: "Spec to Ship: Agentic Software Engineering"
+info: |
+  Workshop on building production-ready software using Agentic Coding —
+  from idea to deployment with Claude Code, OpenCode, and OpenSpec.
+class: text-center
+highlighter: shiki
+drawings:
+  persist: false
+transition: slide-left
+mdc: true
+---
+
+# Spec to Ship
+
+## Agentic Software Engineering
+
+**From Idea → Architecture → Production — Without the Chaos**
+
+<div class="pt-12 text-gray-400">
+  Workshop · Coder71 Limited
+</div>
+
+---
+
+layout: center
+
+# Who Is This Workshop For?
+
+<div class="grid grid-cols-3 gap-6 mt-8 text-center text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-2xl mb-2">🧱</div>
+    <div class="font-semibold">Backend Developers</div>
+    <div class="text-gray-400 mt-1">Laravel · Golang · NestJS</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-2xl mb-2">🎨</div>
+    <div class="font-semibold">Frontend & Mobile</div>
+    <div class="text-gray-400 mt-1">React · Next.js · Flutter · React Native</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-2xl mb-2">📐</div>
+    <div class="font-semibold">Designers & PMs</div>
+    <div class="text-gray-400 mt-1">Figma · System Design · Delivery</div>
+  </div>
+</div>
+
+<div class="mt-8 text-gray-400">
+  Whether you write every line or orchestrate AI to write them — this workflow changes how you ship.
+</div>
+
+---
+
+layout: center
+
+# What We'll Cover Today
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div>
+    <div class="text-green-400 font-semibold mb-2">🧠 THINKING</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>Vibe Coding vs Agentic Coding</li>
+      <li>System Design for Agent-First Projects</li>
+      <li>PRD → Architecture → Tasks pipeline</li>
+      <li>Spec-Driven Development with OpenSpec</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-blue-400 font-semibold mb-2">🛠️ BUILDING</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>AGENTS.md · CLAUDE.md · Hooks · MCP</li>
+      <li>Working with Legacy Projects</li>
+      <li>Task generation & Context Management</li>
+      <li>GitHub Projects + CLI for PM</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-yellow-400 font-semibold mb-2">🚀 SHIPPING</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>Live Build — Audience Chosen App</li>
+      <li>Anti-Patterns to Avoid</li>
+      <li>Production Checklist</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-red-400 font-semibold mb-2">🎯 OUTCOME</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>A repeatable workflow for every project</li>
+      <li>Faster delivery without cutting corners</li>
+      <li>Your team aligned on one process</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 1
+
+## Vibe Coding vs Agentic Coding
+
+---
+
+layout: center
+
+# What Is Vibe Coding?
+
+<div class="mt-6 text-center">
+  <div class="text-xl text-gray-300 italic">"Just describe what you want and accept whatever the AI produces."</div>
+  <div class="text-sm text-gray-500 mt-1">— Andrej Karpathy, 2025</div>
+</div>
+
+<div class="grid grid-cols-2 gap-8 mt-10 text-sm">
+  <div>
+    <div class="text-green-400 font-semibold mb-3">✅ Where It Works</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Personal side projects</li>
+      <li>Prototypes and quick demos</li>
+      <li>Solo weekend builds</li>
+      <li>Exploring an unfamiliar domain</li>
+      <li>CEO / non-developer use cases</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-red-400 font-semibold mb-3">❌ Where It Breaks</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Client projects with real requirements</li>
+      <li>Team codebases (multiple contributors)</li>
+      <li>Long-running products with iterations</li>
+      <li>Systems that need to scale</li>
+      <li>Legacy projects with existing logic</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+# Vibe Coding vs Agentic Coding
+
+<div class="mt-6 text-sm">
+
+|                      | Vibe Coding           | Agentic Coding                |
+| -------------------- | --------------------- | ----------------------------- |
+| **Mindset**          | "AI, surprise me"     | "AI, execute my plan"         |
+| **Input**            | Freeform prompt       | Spec, PRD, structured context |
+| **Architecture**     | Emergent / accidental | Designed upfront              |
+| **Context**          | Lost between sessions | Persistent via AGENTS.md      |
+| **Task tracking**    | None                  | Broken into atomic tasks      |
+| **Quality**          | Unpredictable         | Consistent and reviewable     |
+| **Team use**         | Solo only             | Full team workflow            |
+| **Legacy project**   | Dangerous             | Controlled and safe           |
+| **Output ownership** | "It just works"       | You own every decision        |
+
+</div>
+
+<div class="mt-6 text-center text-yellow-400 font-semibold">
+  Agentic Coding = You are the architect. The AI is the engineering team.
+</div>
+
+---
+
+layout: center
+
+# The Real Shift
+
+<div class="grid grid-cols-3 gap-6 mt-8 text-center">
+  <div class="border border-red-800 rounded-lg p-6 bg-red-950/20">
+    <div class="text-red-400 font-bold text-lg mb-3">Before</div>
+    <div class="text-sm text-gray-300 space-y-2">
+      <div>Write code line by line</div>
+      <div>Context lives in your head</div>
+      <div>AI as autocomplete</div>
+      <div>Prompt → hope for the best</div>
+    </div>
+  </div>
+  <div class="flex items-center justify-center text-3xl text-gray-500">→</div>
+  <div class="border border-green-800 rounded-lg p-6 bg-green-950/20">
+    <div class="text-green-400 font-bold text-lg mb-3">After</div>
+    <div class="text-sm text-gray-300 space-y-2">
+      <div>Design systems and specs</div>
+      <div>Context lives in files</div>
+      <div>AI as execution engine</div>
+      <div>Spec → predictable output</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-10 text-center text-gray-400 text-sm">
+  Your value as an engineer moves from <span class="text-white font-semibold">typing code</span> to <span class="text-white font-semibold">designing systems that AI can execute reliably.</span>
+</div>
+
+---
+
+layout: section
+
+# Chapter 2
+
+## Designing Systems for Agent-First Projects
+
+---
+
+# Starting a New Project: The Right Questions
+
+<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
+  <div>
+    <div class="text-blue-400 font-semibold mb-3">📋 Before You Write a Single Prompt</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>What problem does this product solve?</li>
+      <li>Who are the users and what are their flows?</li>
+      <li>What are the bounded domains / modules?</li>
+      <li>What are the integration points (APIs, payments, auth)?</li>
+      <li>What are the non-functional requirements? (scale, latency, security)</li>
+      <li>What is the deployment environment?</li>
+      <li>What does "done" look like for v1?</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-yellow-400 font-semibold mb-3">⚠️ Common Mistakes</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Starting to code before defining modules</li>
+      <li>No database schema before first model</li>
+      <li>Skipping auth design until "later"</li>
+      <li>Ignoring multi-tenancy until it's too late</li>
+      <li>No error handling strategy upfront</li>
+      <li>Undefined API contract between frontend/backend</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+# Scalable System Design Checklist
+
+<div class="grid grid-cols-3 gap-4 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">🗄️ Data Layer</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>Schema designed before code</li>
+      <li>Migrations-only approach</li>
+      <li>Indexing strategy defined</li>
+      <li>Soft deletes considered</li>
+      <li>Multi-tenant boundaries set</li>
+    </ul>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">🔌 API & Services</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>RESTful conventions agreed on</li>
+      <li>Auth strategy (JWT / session)</li>
+      <li>Rate limiting planned</li>
+      <li>Versioning considered</li>
+      <li>Error response contract defined</li>
+    </ul>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-2">🏗️ Architecture</div>
+    <ul class="space-y-1 text-gray-300">
+      <li>Monorepo vs polyrepo</li>
+      <li>Module boundaries clear</li>
+      <li>Deployment strategy</li>
+      <li>Logging & observability</li>
+      <li>CI/CD plan</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  These decisions become your <span class="text-white font-semibold">AGENTS.md</span> — the ground truth your AI always reads before writing a line.
+</div>
+
+---
+
+layout: section
+
+# Chapter 3
+
+## Building the PRD
+
+---
+
+# What Is a PRD and Why It Matters for Agents
+
+<div class="grid grid-cols-2 gap-8 mt-6">
+  <div class="text-sm">
+    <div class="text-green-400 font-semibold mb-3">A good PRD contains:</div>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">Problem Statement</span> — what pain are we solving</li>
+      <li><span class="text-white">Target Users</span> — personas and their goals</li>
+      <li><span class="text-white">Core Features</span> — broken by module/domain</li>
+      <li><span class="text-white">User Flows</span> — happy path + edge cases</li>
+      <li><span class="text-white">Non-Functional Requirements</span> — perf, security, scale</li>
+      <li><span class="text-white">Out of Scope (v1)</span> — what we are NOT building</li>
+      <li><span class="text-white">Tech Stack Decision</span> — framework, DB, hosting</li>
+      <li><span class="text-white">Acceptance Criteria</span> — per feature</li>
+    </ul>
+  </div>
+  <div class="text-sm">
+    <div class="text-blue-400 font-semibold mb-3">Why PRD is the agent's anchor:</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Agent has no memory between sessions</li>
+      <li>PRD becomes the single source of truth</li>
+      <li>Prevents scope creep mid-generation</li>
+      <li>Allows you to generate consistent tasks</li>
+      <li>Reviewable by PM, designer, and developer</li>
+      <li>Maps directly to GitHub Issues / Milestones</li>
+    </ul>
+    <div class="mt-4 border border-yellow-700 rounded p-3 bg-yellow-950/20 text-yellow-300">
+      💡 Prompt Claude to generate your PRD from a brief — then review and refine it before any code is written.
+    </div>
+  </div>
+</div>
+
+---
+
+# PRD → Architecture → Tasks: The Pipeline
+
+```
+IDEA
+  └─▶ Brief (1 paragraph)
+        └─▶ PRD.md  (generated + reviewed)
+              └─▶ ARCHITECTURE.md  (system design doc)
+                    └─▶ AGENTS.md / CLAUDE.md  (agent context files)
+                          └─▶ TASKS.md / GitHub Issues  (atomic task list)
+                                └─▶ Agent Execution  (feature by feature)
+                                      └─▶ PR Review → Merge → Deploy
+```
+
+<div class="mt-6 grid grid-cols-3 gap-4 text-sm">
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-green-400 font-semibold">PRD.md</div>
+    <div class="text-gray-400 mt-1">What to build and why. Business logic. User flows.</div>
+  </div>
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-blue-400 font-semibold">ARCHITECTURE.md</div>
+    <div class="text-gray-400 mt-1">How to build it. Tech decisions. Module map. Schema outline.</div>
+  </div>
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-yellow-400 font-semibold">TASKS.md</div>
+    <div class="text-gray-400 mt-1">Atomic, ordered tasks with context. One task = one agent session.</div>
+  </div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 4
+
+## Agent Context Files
+
+### AGENTS.md · CLAUDE.md · Hooks · Plugins · MCP
+
+---
+
+# AGENTS.md — What Goes In It
+
+<div class="text-green-400 font-semibold mb-3 text-sm">What goes in AGENTS.md</div>
+
+<div class="mt-4 text-sm">
+
+```markdown
+# Project: [Name]
+
+## Stack
+
+- Backend: Laravel 11 / PostgreSQL
+- Frontend: Next.js 15 App Router
+- Mobile: React Native + Expo SDK 53
+
+## Architecture Decisions
+
+- Migrations-only schema management
+- JWT auth, refresh token rotation
+- All API responses: { data, meta, error }
+
+## Code Conventions
+
+- PHP: PSR-12, typed properties
+- TS: strict mode, no any
+- Branch: feat/_, fix/_, chore/\*
+
+## Module Map
+
+- /app/Modules/Auth
+- /app/Modules/Orders
+- /app/Modules/Payments
+
+## Do Not Touch
+
+- /legacy/\* (until migration complete)
+```
+
+</div>
+
+---
+
+# AGENTS.md — Rules for Writing
+
+<div class="text-sm mt-6">
+
+<div class="text-blue-400 font-semibold mb-3">Guidelines</div>
+
+- Keep it in the repo root — always committed
+- Be explicit about conventions, not vague
+- Include "Do Not Touch" zones for legacy
+- Add context that won't fit in a single prompt
+- Update it as the project evolves
+- This file is read before every agent task
+
+<div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300">
+  Think of AGENTS.md as the onboarding doc for a new engineer who forgets everything overnight.
+</div>
+
+</div>
+
+---
+
+# CLAUDE.md — Project Memory for Claude Code
+
+<div class="text-sm mt-6">
+
+<div class="text-yellow-400 font-semibold mb-2">Difference: AGENTS.md vs CLAUDE.md</div>
+
+|             | AGENTS.md           | CLAUDE.md                     |
+| ----------- | ------------------- | ----------------------------- |
+| **Scope**   | Generic — any agent | Claude Code specific          |
+| **Purpose** | Conventions & stack | Behaviors, permissions, hooks |
+
+```markdown
+# CLAUDE.md
+
+## Behavior
+
+- Always run tests after code changes
+- Never modify migration files directly
+- Prefer editing existing files over creating new ones
+
+## Tools allowed
+
+- bash: yes
+- file write: yes
+- web fetch: no
+
+## After each task
+
+- Run: php artisan test
+- Run: npm run lint
+- Summarize changes in 3 bullet points
+```
+
+</div>
+
+---
+
+# Claude Code Hooks
+
+<div class="text-sm mt-6">
+
+<div class="text-purple-400 font-semibold mb-2">Run shell commands at specific agent lifecycle events</div>
+
+- <span class="text-white">PreToolUse</span> — before agent runs a tool
+- <span class="text-white">PostToolUse</span> — after a tool runs
+- <span class="text-white">Stop</span> — when agent finishes a task
+- <span class="text-white">Notification</span> — on agent events
+
+```json
+// .claude/settings.json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run lint --fix"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+</div>
+
+---
+
+# MCP — Model Context Protocol
+
+<div class="text-sm mt-6">
+
+<div class="text-blue-400 font-semibold mb-3">What is MCP?</div>
+<div class="text-gray-300 mb-4">
+  MCP lets your AI agent connect to external tools and services — databases, APIs, browsers, file systems — without leaving the conversation.
+</div>
+<div class="text-green-400 font-semibold mb-2">Useful MCP Servers for Your Stack</div>
+<ul class="space-y-1 text-gray-300">
+  <li>🗄️ <span class="text-white">postgres</span> — query your DB directly</li>
+  <li>🌐 <span class="text-white">fetch / browser</span> — read docs, test APIs</li>
+  <li>📁 <span class="text-white">filesystem</span> — scoped file access</li>
+  <li>🐙 <span class="text-white">github</span> — create issues, PRs via agent</li>
+  <li>🔍 <span class="text-white">sequential-thinking</span> — structured reasoning</li>
+  <li>🧪 <span class="text-white">puppeteer</span> — browser automation / testing</li>
+</ul>
+
+</div>
+
+---
+
+# Adding MCP to Claude Code
+
+<div class="text-sm mt-6">
+
+<div class="text-yellow-400 font-semibold mb-3">Configure <code>.claude/settings.json</code></div>
+
+```json
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost/mydb"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "your_token"
+      }
+    }
+  }
+}
+```
+
+</div>
+
+---
+
+# Subagents — Parallelizing Work
+
+<div class="mt-6 text-sm">
+  <div class="text-gray-300 mb-4">Claude Code can spawn subagents to work on isolated tasks in parallel — like assigning different modules to different engineers.</div>
+
+  <div class="grid grid-cols-3 gap-4">
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-blue-400 font-semibold mb-2">Orchestrator Agent</div>
+      <div class="text-gray-400 text-xs">Reads PRD, breaks into parallel workstreams, assigns to subagents, reviews and integrates output</div>
+    </div>
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-green-400 font-semibold mb-2">Subagent A</div>
+      <div class="text-gray-400 text-xs">Builds Auth Module (models, migrations, controllers, tests)</div>
+    </div>
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-green-400 font-semibold mb-2">Subagent B</div>
+      <div class="text-gray-400 text-xs">Builds API endpoints for Orders module independently</div>
+    </div>
+  </div>
+
+  <div class="mt-6 border border-yellow-700 rounded p-4 bg-yellow-950/20 text-yellow-300 text-sm">
+    ⚡ Use <code>claude --subagent</code> flag or prompt Claude Code to "spawn subagents for each module listed in ARCHITECTURE.md and work in parallel."
+  </div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 5
+
+## Spec-Driven Development with OpenSpec
+
+---
+
+# What Is OpenSpec?
+
+<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
+  <div>
+    <div class="text-green-400 font-semibold mb-3">The Core Idea</div>
+    <div class="text-gray-300 mb-4">
+      OpenSpec is a structured workflow where every feature starts as a <strong class="text-white">specification file</strong> — not a prompt, not a ticket, not a vague idea.
+    </div>
+    <div class="text-gray-300">The spec file becomes:</div>
+    <ul class="space-y-2 text-gray-300 mt-2">
+      <li>📄 The single source of truth for a feature</li>
+      <li>🤖 The input the agent uses to generate code</li>
+      <li>✅ The acceptance criteria for review</li>
+      <li>📚 The documentation that stays in the repo</li>
+    </ul>
+    <div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300">
+      <strong>Spec-Driven ≠ Writing docs for the sake of it.</strong><br/>
+      Your spec IS the work. The code is the output.
+    </div>
+  </div>
+  <div>
+    <div class="text-blue-400 font-semibold mb-3">Spec-Driven vs Vibe Coding</div>
+    <table class="text-xs w-full">
+      <thead>
+        <tr class="border-b border-gray-700 text-gray-400">
+          <th class="py-2 text-left">Aspect</th>
+          <th class="py-2 text-left">Vibe Coding</th>
+          <th class="py-2 text-left">Spec-Driven</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-300">
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Starting point</td>
+          <td class="py-1">Vague prompt</td>
+          <td class="py-1">Structured spec</td>
+        </tr>
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Context</td>
+          <td class="py-1">Rebuilt every session</td>
+          <td class="py-1">Persisted in spec file</td>
+        </tr>
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Reviewability</td>
+          <td class="py-1">Review the code only</td>
+          <td class="py-1">Review spec + code</td>
+        </tr>
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Iteration</td>
+          <td class="py-1">Re-prompt and hope</td>
+          <td class="py-1">Update spec, regenerate</td>
+        </tr>
+        <tr>
+          <td class="py-1">Team use</td>
+          <td class="py-1">Solo only</td>
+          <td class="py-1">Full team</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+---
+
+# Installing & Setting Up OpenSpec
+
+<div class="text-sm mt-6">
+
+<div class="text-green-400 font-semibold mb-3">Installation</div>
+
+```bash
+# Install OpenSpec CLI globally
+npm install -g openspec
+
+# Or use with npx (no install needed)
+npx openspec init
+
+# Initialize in your project root
+openspec init
+```
+
+<div class="mt-4 text-gray-400">This generates the <code class="text-white">.openspec/</code> directory and your first config file.</div>
+
+```
+your-project/
+├── .openspec/
+│   ├── config.yml       ← project settings
+│   └── specs/           ← your feature specs live here
+├── AGENTS.md
+├── CLAUDE.md
+└── PRD.md
+```
+
+</div>
+
+---
+
+# OpenSpec Configuration
+
+<div class="text-sm mt-6">
+
+<div class="text-blue-400 font-semibold mb-3">Config: <code>.openspec/config.yml</code></div>
+
+```yaml
+project: my-app
+stack:
+  backend: laravel
+  frontend: nextjs
+  mobile: react-native
+
+conventions:
+  api_prefix: /api/v1
+  auth: jwt
+  response_format: "{data, meta, error}"
+
+agent:
+  context_files:
+    - AGENTS.md
+    - ARCHITECTURE.md
+  test_command: php artisan test
+  lint_command: npm run lint
+```
+
+</div>
+
+---
+
+# Writing a Feature Spec with OpenSpec
+
+<div class="mt-4 text-sm">
+
+```bash
+# Generate a new spec for a feature
+openspec new feature user-authentication
+# Creates: .openspec/specs/user-authentication.md
+```
+
+```markdown
+# Spec: User Authentication
+
+## Status: Draft → Review → Approved → In Progress → Done
+
+## Overview
+
+Allow users to register, login, and manage sessions securely.
+
+## Requirements
+
+- [ ] POST /api/v1/auth/register — email, password, name
+- [ ] POST /api/v1/auth/login — returns JWT access + refresh token
+- [ ] POST /api/v1/auth/refresh — rotate refresh token
+- [ ] POST /api/v1/auth/logout — invalidate token
+```
+
+</div>
+
+---
+
+# Feature Spec: Acceptance & Edge Cases
+
+<div class="mt-4 text-sm">
+
+```markdown
+## Acceptance Criteria
+
+- Passwords hashed with bcrypt (cost: 12)
+- Access token expires in 15 minutes
+- Refresh token expires in 7 days, stored in httpOnly cookie
+- Failed login locked after 5 attempts (Redis rate limit)
+- All endpoints return { data, meta, error } format
+
+## Edge Cases
+
+- Duplicate email on register → 409 Conflict
+- Expired token → 401 with message "token_expired"
+
+## Related Files
+
+- app/Modules/Auth/Controllers/AuthController.php
+- app/Modules/Auth/Services/AuthService.php
+- tests/Feature/AuthTest.php
+```
+
+</div>
+
+---
+
+# OpenSpec Workflow: Spec → Code → Ship
+
+```
+openspec new feature <name>     ← Create spec
+     ↓
+Edit spec (requirements, criteria, edge cases)
+     ↓
+openspec review                  ← Validate spec completeness
+     ↓
+openspec execute <spec-name>     ← Agent reads spec and builds the feature
+     ↓
+Agent runs tests automatically   ← Defined in config.yml
+     ↓
+openspec done <spec-name>        ← Mark complete, archive spec
+     ↓
+git commit + PR                  ← Spec file committed alongside code
+```
+
+<div class="mt-6 grid grid-cols-3 gap-4 text-sm">
+  <div class="border border-green-700 rounded p-3 bg-green-950/20">
+    <div class="text-green-400 font-semibold">Spec as PR Description</div>
+    <div class="text-gray-300 mt-1 text-xs">Paste the spec into your PR template. Reviewer immediately understands intent + acceptance criteria.</div>
+  </div>
+  <div class="border border-blue-700 rounded p-3 bg-blue-950/20">
+    <div class="text-blue-400 font-semibold">Spec as Documentation</div>
+    <div class="text-gray-300 mt-1 text-xs">Specs stay in the repo. Future engineers understand why a decision was made, not just what.</div>
+  </div>
+  <div class="border border-yellow-700 rounded p-3 bg-yellow-950/20">
+    <div class="text-yellow-400 font-semibold">Spec as Test Plan</div>
+    <div class="text-gray-300 mt-1 text-xs">Acceptance criteria map directly to test cases. The agent can generate tests from the spec itself.</div>
+  </div>
+</div>
+
+---
+
+# OpenSpec for Your Stack
+
+<div class="grid grid-cols-2 gap-6 mt-6 text-sm">
+  <div>
+    <div class="text-purple-400 font-semibold mb-2">Laravel Backend Spec</div>
+
+```markdown
+## Spec: Order Processing
+
+### API
+
+- POST /api/v1/orders
+- Body: { items[], payment_method, address_id }
+
+### Business Logic
+
+- Validate stock before order creation
+- Deduct inventory inside DB transaction
+- Fire OrderPlaced event after commit
+- Send email via queued job
+
+### Acceptance Criteria
+
+- [ ] Order fails if any item out of stock
+- [ ] Stock restored on payment failure
+- [ ] OrderPlaced event fires exactly once
+- [ ] Response time < 500ms (p95)
+```
+
+  </div>
+  <div>
+    <div class="text-blue-400 font-semibold mb-2">Next.js / React Native Spec</div>
+
+```markdown
+## Spec: Checkout Screen
+
+### UI Components
+
+- CartSummary — line items, totals
+- PaymentMethodSelector — card/bkash/nagad
+- PlaceOrderButton — with loading state
+
+### State
+
+- useCheckoutStore (Zustand)
+- Optimistic UI on submit
+
+### Acceptance Criteria
+
+- [ ] Button disabled when cart empty
+- [ ] Loading spinner during API call
+- [ ] Error state shown on failure
+- [ ] Redirects to OrderConfirmation on success
+- [ ] Accessible: all interactive elements labeled
+```
+
+  </div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 6
+
+## Working With Legacy Projects
+
+---
+
+# Legacy Projects: The Challenge
+
+<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
+  <div>
+    <div class="text-red-400 font-semibold mb-3">Why legacy projects are risky with AI</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Agent doesn't know what "normal" looks like in this codebase</li>
+      <li>Undocumented business logic hidden in old code</li>
+      <li>No test coverage — no safety net</li>
+      <li>Inconsistent patterns across modules</li>
+      <li>Side effects in unexpected places</li>
+      <li>Agents may "fix" things that shouldn't be fixed</li>
+    </ul>
+    <div class="mt-4 border border-red-700 rounded p-3 bg-red-950/20 text-red-300 text-xs">
+      ❌ Never ask an agent to "refactor the codebase" on a legacy project without strict constraints.
+    </div>
+  </div>
+  <div>
+    <div class="text-green-400 font-semibold mb-3">The safe approach</div>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">Audit first</span> — document what exists before touching it</li>
+      <li><span class="text-white">Map the codebase</span> — ask agent to read and describe modules</li>
+      <li><span class="text-white">Write tests first</span> — lock existing behavior before changes</li>
+      <li><span class="text-white">Strangler fig pattern</span> — new code alongside old, not replacing</li>
+      <li><span class="text-white">Scope strictly</span> — one module, one task at a time</li>
+      <li><span class="text-white">Do Not Touch list</span> — explicitly in AGENTS.md</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+# Legacy Architecture — Step 1: Codebase Audit
+
+<div class="mt-6 text-sm">
+
+Audit the codebase before making any changes:
+
+```
+Read all files in /app and /routes.
+Create ARCHITECTURE_EXISTING.md describing:
+- Module list with file paths
+- Database tables used per module
+- External dependencies and integrations
+- Known tech debt (code smells, TODO comments)
+Do not modify any files.
+```
+
+</div>
+
+---
+
+# Legacy Architecture — Step 2: Define AGENTS.md
+
+<div class="mt-6 text-sm">
+
+Set clear boundaries for AI agents on legacy projects:
+
+```markdown
+## ⚠️ Legacy Context
+
+This project is being incrementally modernized.
+
+## Do NOT touch
+
+- /app/Legacy/\* — old payment flow, do not modify
+- /database/migrations/\* — never edit existing migrations
+- /app/Http/Controllers/OldOrderController.php — rewrite in progress
+
+## New code goes in
+
+- /app/Modules/\* — all new features here
+- /app/Services/\* — extracted business logic
+```
+
+</div>
+
+---
+
+# Legacy Architecture — Step 3: Strangler Fig
+
+<div class="mt-6 text-sm">
+
+New features go in new modules — old code stays untouched:
+
+```bash
+# Agent creates new module alongside old code
+openspec new feature modernize-product-listing
+# Spec explicitly states: "New implementation in /app/Modules/Products,
+# old /app/Http/Controllers/ProductController.php stays untouched"
+```
+
+<div class="mt-6 border border-green-700 rounded p-4 bg-green-950/20 text-green-300">
+  The Strangler Fig pattern: new code wraps around old code. Old code gets replaced module by module — never all at once.
+</div>
+
+</div>
+
+---
+
+layout: section
+
+# Chapter 7
+
+## Task Management & Context Preservation
+
+---
+
+# Why Context Gets Lost (and How to Prevent It)
+
+<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
+  <div>
+    <div class="text-red-400 font-semibold mb-3">What causes context loss</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>Long session — agent forgets early decisions</li>
+      <li>One giant task instead of atomic tasks</li>
+      <li>No written spec — everything in the prompt</li>
+      <li>Starting a new session without re-anchoring</li>
+      <li>No AGENTS.md — conventions re-invented each time</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-green-400 font-semibold mb-3">How to preserve context</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>AGENTS.md read at the start of every session</li>
+      <li>Each task scoped to 1 feature / 1 module</li>
+      <li>Task file includes: goal, files to touch, AC</li>
+      <li>Agent writes a summary at end of each task</li>
+      <li>Commit after every completed task</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+# Example: Atomic Task Template
+
+<div class="mt-6 text-sm">
+
+```markdown
+## TASK-07: Implement Product Search API
+
+### Context (always include this block)
+
+Stack: Laravel 11 · PostgreSQL · Redis
+Conventions: See AGENTS.md
+Module: /app/Modules/Products
+
+### Goal
+
+Add full-text search to GET /api/v1/products?q=
+
+### Files to modify
+
+- app/Modules/Products/Controllers/ProductController.php
+- app/Modules/Products/Services/ProductSearchService.php (create)
+
+### Acceptance Criteria
+
+- [ ] Returns results in < 200ms using Postgres full-text index
+- [ ] Supports partial match and multi-word queries
+- [ ] Returns paginated results (per_page: 20)
+- [ ] Test: tests/Feature/ProductSearchTest.php
+```
+
+</div>
+
+---
+
+# Generating Tasks from PRD with Claude
+
+<div class="mt-6 text-sm">
+
+**Prompt to generate your TASKS.md:**
+
+```
+Given the PRD.md and ARCHITECTURE.md in this project, generate a TASKS.md file.
+
+Rules:
+- Each task must be atomic (completable in one agent session, < 2 hours of work)
+- Each task must include: ID, title, module, files to modify/create, acceptance criteria
+- Tasks must be ordered by dependency (no task depends on an uncompleted task)
+- Group tasks by: Setup → Auth → Core Features → Integrations → Polish → Tests
+- For each task, include a "Context" block with stack and conventions reference
+
+Output format: Markdown with checkboxes. Each task is a ## heading.
+```
+
+<div class="mt-4 border border-blue-700 rounded p-3 bg-blue-950/20 text-blue-300">
+  📌 TASKS.md becomes your <strong>project board in text form</strong>. It is also the input to your GitHub Issues generator (see Chapter 8).
+</div>
+
+</div>
+
+---
+
+layout: section
+
+# Chapter 8
+
+## Project Management with GitHub Projects + CLI
+
+---
+
+# From TASKS.md to GitHub Projects
+
+<div class="text-sm mt-6">
+
+<div class="text-green-400 font-semibold mb-3">The PM Workflow</div>
+<ol class="space-y-2 text-gray-300">
+  <li><span class="text-white">1.</span> Claude generates TASKS.md from PRD</li>
+  <li><span class="text-white">2.</span> PM reviews and approves task list</li>
+  <li><span class="text-white">3.</span> GitHub CLI converts tasks to issues</li>
+  <li><span class="text-white">4.</span> Issues added to GitHub Project board</li>
+  <li><span class="text-white">5.</span> Developer picks task → agent executes</li>
+  <li><span class="text-white">6.</span> PR links to issue → auto-close on merge</li>
+</ol>
+<div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300 text-xs">
+  PMs never need to write issues manually. Developers get atomic, well-scoped tasks. Everyone stays aligned.
+</div>
+
+</div>
+
+---
+
+# GitHub CLI Commands
+
+<div class="text-sm mt-6">
+
+<div class="text-blue-400 font-semibold mb-3">GitHub CLI — Create & Manage Issues from TASKS.md</div>
+
+```bash
+# Create an issue from task
+gh issue create \
+  --title "TASK-07: Implement Product Search API" \
+  --body "$(cat tasks/task-07.md)" \
+  --label "backend,feature" \
+  --assignee @username \
+  --project "Sprint 1"
+
+# Create a project board
+gh project create --title "Money Control v1" \
+  --owner your-org
+
+# Add issue to project
+gh project item-add  \
+  --owner your-org \
+  --url
+
+# List project items
+gh project item-list
+```
+
+</div>
+
+---
+
+# Automating Issue Creation — Task Mapping
+
+<div class="mt-4 text-sm">
+
+Ask Claude to generate this script alongside TASKS.md:
+
+```bash
+#!/bin/bash
+# create-github-issues.sh
+# Auto-generated from TASKS.md — run once to populate GitHub Projects
+
+PROJECT_ID="your-project-id"
+OWNER="your-org"
+
+declare -A TASKS=(
+  ["TASK-01"]="Project Setup and Monorepo Configuration|setup,devops"
+  ["TASK-02"]="Database Schema and Initial Migrations|backend,database"
+  ["TASK-03"]="Auth Module — Register and Login APIs|backend,auth"
+  ["TASK-04"]="JWT Middleware and Protected Routes|backend,auth"
+  ["TASK-05"]="Auth Screens — React Native|mobile,auth"
+)
+```
+
+</div>
+
+---
+
+# Automating Issue Creation — Loop Logic
+
+<div class="mt-4 text-sm">
+
+```bash
+for TASK_ID in "${!TASKS[@]}"; do
+  IFS='|' read -r TITLE LABELS <<< "${TASKS[$TASK_ID]}"
+  ISSUE_URL=$(gh issue create \
+    --title "$TASK_ID: $TITLE" \
+    --body "$(cat .openspec/specs/$TASK_ID.md 2>/dev/null || echo 'See TASKS.md')" \
+    --label "$LABELS" \
+    --json url --jq .url)
+  gh project item-add $PROJECT_ID --owner $OWNER --url $ISSUE_URL
+  echo "Created: $TASK_ID -> $ISSUE_URL"
+done
+```
+
+<div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300 text-sm">
+  Script iterates over all tasks, creates GitHub Issues via CLI, and adds them to your project board automatically.
+</div>
+
+</div>
+
+---
+
+layout: section
+
+# Chapter 9
+
+## Anti-Patterns
+
+### What Breaks Teams Using Agentic Coding
+
+---
+
+# Anti-Patterns to Avoid (1/2)
+
+<div class="grid grid-cols-1 gap-4 mt-6 text-sm">
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ "One Giant Task"</div>
+    <div class="text-gray-400">"Build the entire auth system" → agent loses context halfway, produces inconsistent code, impossible to review</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Break into: schema → service → controller → middleware → tests</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ No AGENTS.md</div>
+    <div class="text-gray-400">Agent re-invents conventions every session. Tab vs spaces. Snake vs camel. Response formats drift across modules.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ AGENTS.md is non-negotiable. Write it before the first task.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Not Reviewing Generated Code</div>
+    <div class="text-gray-400">Agent output is a first draft. Trusting it blindly in production leads to security holes, N+1 queries, and missed edge cases.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Every PR is reviewed. Spec defines acceptance criteria. Tests must pass.</div>
+  </div>
+</div>
+
+---
+
+# Anti-Patterns to Avoid (2/2)
+
+<div class="grid grid-cols-1 gap-4 mt-6 text-sm">
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Vibe Coding a Legacy Project</div>
+    <div class="text-gray-400">"Refactor the payments module" without constraints. Agent breaks things it doesn't understand. No tests catch it.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Audit → Do Not Touch list → Strangler Fig → tests first.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ No Spec Before Coding</div>
+    <div class="text-gray-400">Jumping straight to prompts without a spec means the agent defines the feature. You accept whatever it ships.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Spec defines the feature. Agent implements. Always.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Ignoring Failed Tests</div>
+    <div class="text-gray-400">"Tests can be fixed later." Agentic sessions compound on broken foundations. Technical debt multiplies fast.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Failing tests block the next task. No exceptions.</div>
+  </div>
+</div>
+
+---
+
+# More Anti-Patterns
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Using Agent as a Search Engine</div>
+    <div class="text-gray-400">"How do I implement X?" — use docs/search for research. Agent sessions are for execution, not learning.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Research separately. Come to agent with a spec, not a question.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ No Commit Discipline</div>
+    <div class="text-gray-400">Not committing after each completed task. One bad session corrupts 10 tasks worth of work with no clean rollback.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ Commit after every completed task. Hooks can auto-commit on task close.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Outdated AGENTS.md</div>
+    <div class="text-gray-400">Codebase evolved, AGENTS.md didn't. Agent writes code against stale conventions or touches deprecated paths.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ AGENTS.md is a living document. Update it every sprint.</div>
+  </div>
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">❌ Skipping Task Decomposition for PMs</div>
+    <div class="text-gray-400">PMs assigning "Build checkout" instead of 12 atomic tasks. Agents can't estimate or parallelize vague work.</div>
+    <div class="text-green-400 mt-2 text-xs">✅ PM + Claude generate TASKS.md together. PM owns approval, not authorship.</div>
+  </div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 10
+
+## Live Build
+
+### You Choose — We Ship
+
+---
+
+layout: center
+
+# 🎯 Live Build Session
+
+<div class="text-center mt-8">
+  <div class="text-2xl text-gray-300 mb-6">
+    Suggest an application idea.<br/>We will build it — live — using the full workflow.
+  </div>
+
+  <div class="grid grid-cols-3 gap-4 text-sm mt-8">
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-gray-400 mb-2">Step 1</div>
+      <div class="text-white font-semibold">Pick the Idea</div>
+      <div class="text-gray-400 text-xs mt-1">Audience votes on what to build</div>
+    </div>
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-gray-400 mb-2">Step 2</div>
+      <div class="text-white font-semibold">Build the Spec</div>
+      <div class="text-gray-400 text-xs mt-1">PRD → Architecture → AGENTS.md → Tasks</div>
+    </div>
+    <div class="border border-gray-700 rounded-lg p-4">
+      <div class="text-gray-400 mb-2">Step 3</div>
+      <div class="text-white font-semibold">Execute with Agent</div>
+      <div class="text-gray-400 text-xs mt-1">Claude Code / OpenCode live execution</div>
+    </div>
+  </div>
+
+  <div class="mt-8 border border-green-700 rounded-lg p-4 bg-green-950/20 text-green-300">
+    Goal: Show the full pipeline — not the AI writing code,<br/>
+    but <strong>you controlling what it builds and why.</strong>
+  </div>
+</div>
+
+---
+
+layout: center
+
+# The Live Build Checklist
+
+<div class="text-left max-w-lg mx-auto mt-6 text-sm space-y-3">
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>Idea selected from audience</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>PRD generated with Claude in 5 minutes</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>ARCHITECTURE.md written</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>AGENTS.md initialized</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>TASKS.md generated and reviewed</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>OpenSpec spec written for Task 01</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>Claude Code executes Task 01</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>Tests pass, commit made</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>GitHub Issue created via CLI</span></div>
+  <div class="flex items-center gap-3"><span class="text-gray-500">☐</span><span>Task marked done on GitHub Projects</span></div>
+</div>
+
+---
+
+layout: section
+
+# Chapter 11
+
+## The Full Workflow — Summary
+
+---
+
+# New Project: Plan Phase
+
+```
+1. IDEA
+   └─▶ Brief with PM + Tech Lead (30 min)
+
+2. PRD.md
+   └─▶ Claude generates draft → Team reviews → Approved
+
+3. ARCHITECTURE.md
+   └─▶ Tech Lead designs system → Claude validates → Committed
+
+4. AGENTS.md + CLAUDE.md
+   └─▶ Conventions, stack, do-not-touch zones → Committed to root
+
+5. .openspec/config.yml
+   └─▶ OpenSpec initialized with stack config
+
+6. TASKS.md
+   └─▶ Claude generates atomic tasks from PRD → PM approves
+```
+
+---
+
+# New Project: Execute & Ship
+
+```
+7. GitHub Issues + Project Board
+   └─▶ create-github-issues.sh runs → Board populated
+
+8. Development Sprint
+   └─▶ Developer picks task
+       → openspec new feature <name>
+       → Agent reads spec + AGENTS.md
+       → Executes, runs tests
+       → Commit + PR
+       → Code review → Merge
+       → Issue auto-closed
+
+9. SHIP 🚀
+```
+
+---
+
+# Tools Summary
+
+<div class="grid grid-cols-2 gap-6 mt-6 text-sm">
+  <div>
+    <div class="text-green-400 font-semibold mb-3">🤖 Agentic Coding Tools</div>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">Claude Code</span> — claude.ai/code · Anthropic's agent</li>
+      <li><span class="text-white">OpenCode</span> — opencode.ai · Open-source alternative</li>
+      <li><span class="text-white">OpenSpec</span> — spec-driven workflow layer</li>
+    </ul>
+    <div class="text-blue-400 font-semibold mb-3 mt-4">📋 Context Files</div>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">AGENTS.md</span> — universal agent context</li>
+      <li><span class="text-white">CLAUDE.md</span> — Claude Code specific</li>
+      <li><span class="text-white">PRD.md</span> — product requirements</li>
+      <li><span class="text-white">ARCHITECTURE.md</span> — system design</li>
+      <li><span class="text-white">TASKS.md</span> — atomic task list</li>
+    </ul>
+  </div>
+  <div>
+    <div class="text-yellow-400 font-semibold mb-3">🛠️ Infrastructure</div>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">GitHub Projects</span> — visual board</li>
+      <li><span class="text-white">GitHub CLI (gh)</span> — issue automation</li>
+      <li><span class="text-white">MCP Servers</span> — postgres, github, fetch</li>
+      <li><span class="text-white">Claude Hooks</span> — lint, test on save</li>
+    </ul>
+    <div class="text-purple-400 font-semibold mb-3 mt-4">📚 Resources</div>
+    <ul class="space-y-2 text-gray-300">
+      <li>docs.anthropic.com/claude-code</li>
+      <li>opencode.ai/docs</li>
+      <li>openspec.dev/docs</li>
+      <li>cli.github.com/manual</li>
+      <li>modelcontextprotocol.io</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+layout: center
+
+# Key Takeaways
+
+<div class="grid grid-cols-2 gap-6 mt-8 text-sm max-w-2xl mx-auto">
+  <div class="text-center p-4 border border-gray-700 rounded-lg">
+    <div class="text-3xl mb-2">📄</div>
+    <div class="text-white font-semibold">Spec First, Always</div>
+    <div class="text-gray-400 mt-1 text-xs">No spec = vibe coding in disguise. Every feature starts as a spec file.</div>
+  </div>
+  <div class="text-center p-4 border border-gray-700 rounded-lg">
+    <div class="text-3xl mb-2">🗂️</div>
+    <div class="text-white font-semibold">Context is Infrastructure</div>
+    <div class="text-gray-400 mt-1 text-xs">AGENTS.md is as important as your package.json. Treat it that way.</div>
+  </div>
+  <div class="text-center p-4 border border-gray-700 rounded-lg">
+    <div class="text-3xl mb-2">⚛️</div>
+    <div class="text-white font-semibold">Atomic Tasks Win</div>
+    <div class="text-gray-400 mt-1 text-xs">One task, one session, one commit. Context never gets lost.</div>
+  </div>
+  <div class="text-center p-4 border border-gray-700 rounded-lg">
+    <div class="text-3xl mb-2">🔍</div>
+    <div class="text-white font-semibold">You Own Every Decision</div>
+    <div class="text-gray-400 mt-1 text-xs">AI executes. You architect, review, and ship.</div>
+  </div>
+</div>
+
+---
+
+layout: center
+class: text-center
+
+# Q&A
+
+<div class="text-xl text-gray-400 mt-6 mb-12">
+  Ask anything — architecture, workflow, tools, legacy projects, team adoption.
+</div>
+
+<div class="grid grid-cols-3 gap-4 text-sm text-left max-w-2xl mx-auto">
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-gray-400 text-xs mb-1">Slides & Resources</div>
+    <div class="text-white">github.com/coder71</div>
+  </div>
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-gray-400 text-xs mb-1">Presenter</div>
+    <div class="text-white">Owhab · Coder71 Limited</div>
+  </div>
+  <div class="border border-gray-700 rounded p-3">
+    <div class="text-gray-400 text-xs mb-1">Workshop Repo</div>
+    <div class="text-white">Shared after session</div>
+  </div>
+</div>
+
+<div class="mt-12 text-gray-500 text-sm">
+  Spec to Ship — Agentic Software Engineering Workshop · Coder71 Limited
+</div>
