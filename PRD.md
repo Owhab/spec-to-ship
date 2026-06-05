@@ -16,19 +16,22 @@ Engineering teams adopting AI coding assistants (Claude Code, OpenCode, Cursor) 
 
 ## Core Features
 
-The workshop slide deck covers 11 chapters:
+The workshop slide deck covers 14 chapters:
 
 1. **Vibe Coding vs Agentic Coding** — mindset shift from "AI, surprise me" to "AI, execute my plan"
-2. **Designing Systems for Agent-First Projects** — architecture decisions, module boundaries, data layer
-3. **Building the PRD** — structured product requirements as the agent's anchor
-4. **Agent Context Files** — AGENTS.md, CLAUDE.md, hooks, MCP, subagents
-5. **Spec-Driven Development with OpenSpec** — feature specs as single source of truth
-6. **Working With Legacy Projects** — audit-first, strangler fig pattern, do-not-touch lists
-7. **Task Management & Context Preservation** — atomic tasks, preventing context loss
-8. **Project Management with GitHub Projects + CLI** — from TASKS.md to issues to board
-9. **Anti-Patterns** — what breaks teams using agentic coding
-10. **Live Build** — audience-chosen app built live using the full workflow
-11. **The Full Workflow** — end-to-end pipeline summary
+2. **AI Agent Internals** — models, harness, message lifecycle
+3. **Basic Prompt Engineering** — structured prompting, context grounding, iteration, anti-patterns
+4. **Designing Systems for Agent-First Projects** — architecture decisions, module boundaries, data layer
+5. **Building the PRD** — structured product requirements as the agent's anchor
+6. **Agent Context Files** — AGENTS.md, CLAUDE.md, hooks, MCP, subagents
+7. **Spec-Driven Development with OpenSpec** — feature specs as single source of truth
+8. **Working With Legacy Projects** — audit-first, strangler fig pattern, do-not-touch lists
+9. **Task Management & Context Preservation** — atomic tasks, preventing context loss
+10. **Efficient Token Management** — where tokens go, reduction strategies
+11. **Project Management with GitHub Projects + CLI** — from TASKS.md to issues to board
+12. **Anti-Patterns** — what breaks teams using agentic coding
+13. **Live Build** — audience-chosen app built live using the full workflow
+14. **The Full Workflow** — end-to-end pipeline summary
 
 ## User Flows
 
@@ -62,7 +65,7 @@ The workshop slide deck covers 11 chapters:
 
 ## Acceptance Criteria
 
-- [ ] All 11 chapters present and correctly ordered
+- [ ] All 14 chapters present and correctly ordered
 - [ ] No slide content overflows or gets cut off
 - [ ] Dark theme renders correctly (`colorSchema: dark`)
 - [ ] Code blocks syntax-highlighted properly

@@ -80,6 +80,7 @@ layout: center
     <ul class="space-y-1 text-gray-300">
       <li>How AI Agents Work (Model · Harness · Lifecycle)</li>
       <li>Vibe Coding vs Agentic Coding</li>
+      <li>Basic Prompt Engineering</li>
       <li>System Design for Agent-First Projects</li>
       <li>PRD → Architecture → Tasks pipeline</li>
       <li>Spec-Driven Development with OpenSpec</li>
@@ -91,6 +92,7 @@ layout: center
       <li>AGENTS.md · CLAUDE.md · Hooks · MCP</li>
       <li>Working with Legacy Projects</li>
       <li>Task generation & Context Management</li>
+      <li>Efficient Token Management</li>
       <li>GitHub Projects + CLI for PM</li>
     </ul>
   </div>
@@ -837,6 +839,264 @@ layout: section
 
 # Chapter 3
 
+## Basic Prompt Engineering
+
+### Tips & Tricks for Any AI Model
+
+<!--
+Transition to the prompt engineering chapter. Set the tone: this isn't theoretical — these are practical techniques they can use immediately with any AI tool — Claude, ChatGPT, Gemini, Copilot, whatever they use.
+-->
+
+<!--
+Practical techniques for any AI model. Not theoretical.
+-->
+
+---
+layout: quote
+---
+
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-teal-400 bg-white/5 max-w-2xl mx-auto p-8">
+
+<div class="text-6xl text-teal-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
+"The quality of your output is bounded by the quality of your input."
+</div>
+
+<div class="text-gray-400 text-lg mt-4">
+A well-crafted prompt isn't a luxury. It's the difference between getting exactly what you need and spending 10 extra turns clarifying.
+</div>
+
+</div>
+
+<!--
+Let this land. The single most important principle: garbage in, garbage out. Prompt engineering is not about tricks — it's about clarity, structure, and context.
+-->
+
+<!--
+Garbage in, garbage out. Prompt engineering = clarity + structure + context.
+-->
+
+---
+layout: center
+---
+
+# Structured Prompting Patterns
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-2">1. Role Assignment</div>
+  <div class="text-gray-400 text-xs mb-1">Before</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Write a REST API endpoint"</div>
+  <div class="text-gray-400 text-xs mt-3 mb-1">After</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"You are a senior backend engineer. Write a REST API endpoint for user registration with input validation and error handling."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-2">2. Output Format Constraints</div>
+  <div class="text-gray-400 text-xs mb-1">Before</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Explain dependency injection"</div>
+  <div class="text-gray-400 text-xs mt-3 mb-1">After</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Explain dependency injection. Return: 1) Definition (1 sentence), 2) 3 benefits (bullet list), 3) Code example in TypeScript."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-2">3. Chain-of-Thought</div>
+  <div class="text-gray-400 text-xs mb-1">Before</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Fix this bug"</div>
+  <div class="text-gray-400 text-xs mt-3 mb-1">After</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Fix this bug. First, identify the root cause. Then explain your reasoning. Finally, provide the fix with a diff."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-2">4. Few-Shot Examples</div>
+  <div class="text-gray-400 text-xs mb-1">Before</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Write a commit message"</div>
+  <div class="text-gray-400 text-xs mt-3 mb-1">After</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Write a commit message. Follow this format: 'feat: add payment gateway\nfeat: implement Stripe webhook handler'"</div>
+</div>
+
+</div>
+
+<div class="mt-4 text-center text-gray-400 text-xs">
+  Each pattern adds structure, reduces ambiguity, and raises output quality — regardless of the model.
+</div>
+
+<!--
+Walk through each pattern quickly. Role assignment is the highest-leverage technique — it sets the expertise level and domain context. Output format constraints prevent rambling. Chain-of-thought forces reasoning. Few-shot shows the exact style.
+-->
+
+---
+layout: center
+---
+
+# Context Grounding
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+<div class="border border-red-900/50 rounded-lg p-4 bg-red-500/5">
+  <div class="text-red-400 font-semibold mb-2">Poor Context</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-gray-300">"Add error handling to the auth module."</div>
+  <div class="text-gray-500 text-xs mt-3">
+    The model guesses: what language? What auth module? What errors? What's the current code?
+  </div>
+</div>
+
+<div class="border border-green-900/50 rounded-lg p-4 bg-green-500/5">
+  <div class="text-green-400 font-semibold mb-2">Rich Context</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-gray-300">"Add error handling to the auth module in `src/auth/login.ts`. Handle: 1) Network timeout, 2) Invalid token, 3) Rate limiting (HTTP 429). Use existing ErrorHandler from `utils/errors.ts`."</div>
+  <div class="text-gray-500 text-xs mt-3">
+    The model knows exactly: file location, error categories, existing utilities.
+  </div>
+</div>
+
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  <span class="text-teal-400 font-semibold">Later in this workshop:</span> AGENTS.md and CLAUDE.md are persistent prompt engineering — they pre-load context so you don't repeat yourself.
+</div>
+
+<!--
+The red vs green comparison makes it concrete. Point out: the "After" prompt is longer but the total conversation is shorter because you avoid clarification loops. AGENTS.md is context grounding at project scale — we'll cover that in Chapter 6.
+-->
+
+---
+layout: center
+---
+
+# The Iteration Loop
+
+<div class="mt-6">
+
+```mermaid
+graph LR
+    A[Write Prompt] --> B[Evaluate Output]
+    B --> C{Good Enough?}
+    C -->|No| D[Refine Prompt]
+    D --> A
+    C -->|Yes| E[Use It]
+```
+
+</div>
+
+<div class="grid grid-cols-3 gap-3 mt-6 text-xs">
+
+<div class="border border-gray-700 rounded-lg p-3">
+  <div class="text-gray-400 font-semibold mb-1">Attempt 1</div>
+  <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize this React component."</div>
+  <div class="text-red-400 mt-2">Result: Generic advice, no code changes.</div>
+</div>
+
+<div class="border border-yellow-700/50 rounded-lg p-3">
+  <div class="text-yellow-400 font-semibold mb-1">Attempt 2</div>
+  <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize `UserTable.tsx`. Focus on: rendering performance. Use React.memo and useMemo."</div>
+  <div class="text-yellow-400 mt-2">Result: Better, but missed virtualization.</div>
+</div>
+
+<div class="border border-green-700/50 rounded-lg p-3">
+  <div class="text-green-400 font-semibold mb-1">Attempt 3</div>
+  <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize `UserTable.tsx` (1000+ rows). Focus on: render perf + virtual scrolling. Use react-window. Show me before/after with benchmarks."</div>
+  <div class="text-green-400 mt-2">Result: Production-ready optimization.</div>
+</div>
+
+</div>
+
+<div class="mt-4 text-center text-gray-400 text-xs">
+  The first prompt is rarely the best prompt. Each iteration adds specificity.
+</div>
+
+<!--
+Walk through the three attempts. Point out: attempt 1 costs less up front but needs 2 more turns. Attempt 3 gets it in one. The loop isn't a failure — it's the process. Teach the audience: budget for 2-3 iterations on complex tasks.
+-->
+
+---
+layout: center
+---
+
+# Common Prompt Anti-Patterns
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-red-400 font-semibold mb-2">Vague Instructions</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Make it better."</div>
+  <div class="text-gray-400 text-xs mb-1">Fix</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Improve readability: extract magic numbers, add early returns, reduce nesting to max 3 levels."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-red-400 font-semibold mb-2">Conflicting Constraints</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Make it ultra-secure AND simple enough for a junior dev."</div>
+  <div class="text-gray-400 text-xs mb-1">Fix</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Prioritize security (OAuth 2.0 + rate limiting). Document the auth flow clearly for onboarding."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-red-400 font-semibold mb-2">Overloaded Single Prompt</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Build the entire auth system: login, register, reset password, 2FA, SSO, and email verification."</div>
+  <div class="text-gray-400 text-xs mb-1">Fix</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">Break into tasks. Start: "Implement login with JWT. Then we'll tackle registration next."</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-red-400 font-semibold mb-2">No Output Boundary</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Write documentation."</div>
+  <div class="text-gray-400 text-xs mb-1">Fix</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Write API docs for the /users endpoint. Include: request/response schema, auth header, 3 example calls. Keep under 200 lines."</div>
+</div>
+
+</div>
+
+<!--
+Each anti-pattern has a clear fix. Emphasize: the fix is always MORE specificity, not less. Brevity is not a virtue in prompt engineering. The model can't read your mind — it interprets your words literally.
+-->
+
+---
+layout: center
+---
+
+# Prompt Engineering: Key Takeaways
+
+<div class="mt-6 space-y-4 text-sm">
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-1">1. Be Specific, Not Brief</div>
+  <div class="text-gray-400 text-xs">Vague prompts create vague results. Every extra detail saves a clarification turn. The model thrives on constraints.</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-1">2. Give the Model a Role</div>
+  <div class="text-gray-400 text-xs">"You are a senior X" is the highest-leverage 5 words you can write. It sets expertise level, tone, and domain context.</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-1">3. Context Is Your Superpower</div>
+  <div class="text-gray-400 text-xs">Point the model at specific files, suggest utilities to use, describe the codebase. AGENTS.md makes this persistent.</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-1">4. Iterate — The First Prompt Is a Draft</div>
+  <div class="text-gray-400 text-xs">Write, evaluate, refine, repeat. Budget 2-3 iterations for complex tasks. Quality improves with each refinement.</div>
+</div>
+
+<div class="border border-gray-700 rounded-lg p-4">
+  <div class="text-teal-400 font-semibold mb-1">5. Every Model Responds to the Same Principles</div>
+  <div class="text-gray-400 text-xs">Claude, GPT, Gemini, Copilot — structured prompts, role assignment, and context grounding work universally. You're not learning a tool, you're learning a skill.</div>
+</div>
+
+</div>
+
+<!--
+Summarize the chapter. Each takeaway is a principle they can apply immediately. End with: "You're not learning a tool, you're learning a skill." This is the key shift — prompt engineering transfers across every model and platform.
+-->
+
+---
+layout: section
+---
+
+# Chapter 4
+
 ## Designing Systems for Agent-First Projects
 
 <!--
@@ -964,7 +1224,7 @@ Three pillars: data, API, architecture. Encoded in AGENTS.md.
 layout: section
 ---
 
-# Chapter 4
+# Chapter 5
 
 ## Building the PRD
 
@@ -1086,7 +1346,7 @@ Pipeline visual. Each step has a specific output file.
 layout: section
 ---
 
-# Chapter 5
+# Chapter 6
 
 ## Agent Context Files
 
@@ -1401,7 +1661,7 @@ Subagents = parallelization. Like assigning to multiple engineers.
 layout: section
 ---
 
-# Chapter 6
+# Chapter 7
 
 ## Spec-Driven Development with OpenSpec
 
@@ -1781,7 +2041,7 @@ Concrete examples for Laravel and Next.js.
 layout: section
 ---
 
-# Chapter 7
+# Chapter 8
 
 ## Working With Legacy Projects
 
@@ -1955,7 +2215,7 @@ Emphasize key points. Connect to workshop narrative.
 layout: section
 ---
 
-# Chapter 8
+# Chapter 9
 
 ## Task Management & Context Preservation
 
@@ -2109,7 +2369,136 @@ Give Claude PRD + Architecture, get TASKS.md.
 layout: section
 ---
 
-# Chapter 9
+# Chapter 10
+
+## Efficient Token Management
+
+<!--
+Token management is a practical skill. Every team using AI agents faces this. Show them simple, actionable strategies.
+-->
+
+---
+layout: quote
+---
+
+<div class="border border-gray-700 rounded-lg border-l-4 border-l-yellow-400 bg-white/5 max-w-2xl mx-auto p-8">
+
+<div class="text-6xl text-yellow-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
+"Tokens are not free. They are the currency of agentic coding."
+</div>
+
+<div class="text-gray-400 text-lg mt-4">
+Every word in your prompt, every file read, every conversation turn costs money and adds latency. Manage tokens like you manage your infrastructure budget.
+</div>
+
+</div>
+
+<!--
+Let this land. Tokens are real money. The audience may not have thought about this concretely before.
+-->
+
+---
+layout: center
+---
+
+# Where Do Tokens Go?
+
+<div class="mt-6">
+
+| Component | Tokens | % of Budget |
+|-----------|--------|-------------|
+| System Prompt + AGENTS.md | ~8,000 | 32% |
+| Tool Definitions | ~2,000 | 8% |
+| Conversation History | ~10,000 | 40% |
+| File Reads (tool results) | ~4,000 | 16% |
+| Your Message | ~500 | 2% |
+| Model Output | ~500 | 2% |
+| **Total per turn** | **~25,000** | **100%** |
+
+</div>
+
+<div class="mt-4 text-sm text-gray-400 text-center">
+  <span class="text-yellow-400 font-semibold">Reality check:</span> A 50-turn session can consume <strong>1.25M tokens</strong>. That's ~$0.50-$5.00 per session depending on the model.
+</div>
+
+<!--
+Walk through the table. Conversation history is the biggest chunk (40%). Every turn adds to it. Long sessions = ballooning costs.
+-->
+
+---
+layout: center
+---
+
+# Token Reduction Strategies
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-2">1. Lean AGENTS.md</div>
+    <div class="text-gray-400">Every line in AGENTS.md is read every session. Keep it under 300 lines. Remove outdated conventions.</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">2. Selective File Reads</div>
+    <div class="text-gray-400">Don't let the agent read entire directories. Scope file reads to the specific module or function.</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-yellow-400 font-semibold mb-2">3. Conversation Summarization</div>
+    <div class="text-gray-400">After 20+ turns, ask the agent to summarize the conversation. Start a fresh session with the summary.</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">4. Scoped Task Definitions</div>
+    <div class="text-gray-400">Atomic tasks = fewer turns per session. Complete the task, commit, start fresh. Context stays bounded.</div>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-sm text-gray-400">
+  These four strategies together can reduce token usage by <strong class="text-white">40-60%</strong> without sacrificing output quality.
+</div>
+
+<!--
+Each strategy is concrete. Ask: 'Which are you already doing?' Most teams do none. Highlight the 40-60% savings.
+-->
+
+---
+layout: center
+---
+
+# Context Window Discipline
+
+<div class="mt-6">
+
+| Strategy | Tokens | Quality | When to Use |
+|----------|--------|---------|-------------|
+| **Full Context** | 25K/turn | Highest | Critical features, complex refactors |
+| **Summarized** | 8K/turn | Good | Ongoing work, continue after break |
+| **Fresh Session** | 5K/turn | Baseline | Simple tasks, bug fixes, new features |
+
+</div>
+
+<div class="mt-6 text-sm text-gray-400">
+  <div class="text-yellow-400 font-semibold mb-2">The Discipline:</div>
+  <ul class="space-y-1">
+    <li><span class="text-white">Summarize</span> at natural breakpoints (feature complete, end of day)</li>
+    <li><span class="text-white">Reset</span> between unrelated tasks — don't carry baggage across features</li>
+    <li><span class="text-white">Full context</span> only when the task genuinely needs all prior decisions</li>
+  </ul>
+</div>
+
+<div class="mt-4 text-center text-sm text-gray-400">
+  <strong class="text-white">Rule of thumb:</strong> If the agent doesn't need to know it, don't put it in the context window.
+</div>
+
+<!--
+The comparison table makes it concrete. Full context = expensive but complete. Summarized = sweet spot. Fresh = cheapest. Teach them to choose based on the task.
+-->
+
+
+---
+layout: section
+---
+
+# Chapter 11
 
 ## Project Management with GitHub Projects + CLI
 
@@ -2288,7 +2677,7 @@ One command populates the entire sprint board.
 layout: section
 ---
 
-# Chapter 10
+# Chapter 12
 
 ## Anti-Patterns
 
@@ -2427,7 +2816,7 @@ Crowd favorite. Ask: 'Which of these have you done?'
 layout: section
 ---
 
-# Chapter 11
+# Chapter 13
 
 ## Live Build
 
@@ -2541,7 +2930,7 @@ Build energy! Ask audience for app ideas. Pick one demoable in 10-15 min.
 layout: section
 ---
 
-# Chapter 12
+# Chapter 14
 
 ## The Full Workflow — Summary
 
