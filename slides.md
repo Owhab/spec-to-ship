@@ -2725,7 +2725,6 @@ Four pillars. Ask them to remember these four things.
 -->
 
 ---
-
 layout: center
 class: text-center
 ---
