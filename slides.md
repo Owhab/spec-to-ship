@@ -392,7 +392,7 @@ sequenceDiagram
     TF->>Vocab: Logits (scores) over entire vocabulary
     Vocab->>Output: Sample next token (temperature-controlled)
     Output->>Input: Append token to sequence
-    Note over Input,Output: Repeat until &lt;stop&gt; token or max tokens reached
+    Note over Input,Output: Repeat until <stop> token or max tokens reached
 ```
 
 <div class="mt-4 text-center text-sm text-gray-400">
