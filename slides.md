@@ -62,6 +62,7 @@ layout: center
   <div>
     <div class="text-green-400 font-semibold mb-2">🧠 THINKING</div>
     <ul class="space-y-1 text-gray-300">
+      <li>How AI Agents Work (Model · Harness · Lifecycle)</li>
       <li>Vibe Coding vs Agentic Coding</li>
       <li>System Design for Agent-First Projects</li>
       <li>PRD → Architecture → Tasks pipeline</li>
@@ -193,11 +194,405 @@ layout: center
   Your value as an engineer moves from <span class="text-white font-semibold">typing code</span> to <span class="text-white font-semibold">designing systems that AI can execute reliably.</span>
 </div>
 
+
 ---
 
 layout: section
 
 # Chapter 2
+
+## AI Agent Internals
+
+### Models · Harness · Message Lifecycle
+
+---
+
+layout: center
+
+# Anatomy of an AI Coding Agent
+
+```mermaid
+graph TD
+    User[User / Developer]
+    Harness[Harness / Orchestrator]
+    SP[System Prompt]
+    Model[LLM Model]
+    Tools[Tools / Functions]
+
+    User -->|types prompts| Harness
+    Harness -->|assembles prompt with| SP
+    Harness -->|calls| Model
+    Model -->|returns response| Harness
+    Harness -->|executes| Tools
+    Tools -->|results| Harness
+    Harness -->|renders output| User
+```
+
+---
+
+layout: center
+
+# Agent Components
+
+<div class="grid grid-cols-2 gap-6 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-1">Model</div>
+    <div class="text-gray-400">The LLM brain — processes prompts, generates text and tool calls <strong>token by token</strong></div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-1">Harness</div>
+    <div class="text-gray-400">The orchestration layer — manages state, assembles prompts, routes tool calls</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-yellow-400 font-semibold mb-1">System Prompt</div>
+    <div class="text-gray-400">The agent's "constitution" — defines role, behavior rules, tool capabilities, output format</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-1">Tools</div>
+    <div class="text-gray-400">The agent's hands — file I/O, bash execution, web search, git operations</div>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  OpenCode and Claude Code are <strong class="text-white">harnesses</strong>. The model is the engine. The tools are the hands.
+</div>
+
+---
+
+layout: section
+
+# How Models Work
+
+---
+
+layout: center
+
+# What Is a Model?
+
+<div class="text-sm mt-4 text-gray-300 mb-4">
+  A Large Language Model (LLM) is a <span class="text-green-400 font-semibold">prediction engine</span>:<br/>
+  <em>"Given everything I've seen so far, what token comes next?"</em>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-2">Tokenization</div>
+    <div class="text-gray-400">Text is split into tokens — word pieces or subwords. The model only sees numbers, not text.</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Context Window</div>
+    <div class="text-gray-400">The model's "working memory" — how many tokens it can process at once. Typically 128K-1M tokens.</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-yellow-400 font-semibold mb-2">Autoregressive</div>
+    <div class="text-gray-400">Predicts one token at a time. Each new token is fed back as input for the next prediction.</div>
+  </div>
+</div>
+
+---
+
+layout: center
+
+# Tokenization: Text → Tokens
+
+<div class="mt-6">
+
+```text
+Input:  "What is the capital of France?"
+Tokens: ["What", " is", " the", " capital", " of", " France", "?"]
+       → 7 tokens
+
+Input:  "Refactor the auth module to use JWT"
+Tokens: ["Ref", "actor", " the", " auth", " module", " to", " use", " J", "WT"]
+       → 9 tokens
+```
+
+</div>
+
+<div class="mt-6 text-sm text-gray-400">
+  <span class="text-yellow-400 font-semibold">Why this matters:</span> Every word you type costs tokens. Long conversations = more tokens = higher cost and slower responses.<br/>
+  System prompts, tool definitions, and conversation history all consume the context window.
+</div>
+
+---
+
+layout: center
+
+# Context Window: The Model's Memory
+
+<div class="mt-6">
+
+| Model | Context Window | Approx. Pages |
+|-------|---------------|---------------|
+| GPT-4o | 128K tokens | ~260 pages |
+| Claude 4 Sonnet | 200K tokens | ~400 pages |
+| Gemini 2.5 Pro | 1M tokens | ~2,000 pages |
+
+</div>
+
+<div class="mt-6 text-sm text-gray-400">
+  <div class="text-yellow-400 font-semibold mb-2">Trade-offs</div>
+  <ul class="space-y-1">
+    <li>More context = slower response + higher cost</li>
+    <li>The model's attention dilutes across very long contexts</li>
+    <li>The harness manages this: AGENTS.md files, conversation summarization, smart truncation</li>
+  </ul>
+</div>
+
+---
+
+layout: center
+
+# Inference: How a Model Generates
+
+```mermaid
+sequenceDiagram
+    participant Input as Input Tokens
+    participant TF as Transformer Layers
+    participant Vocab as Probability Distribution
+    participant Output as Output Stream
+
+    Input->>TF: Token sequence + all prior context
+    TF->>TF: Layer 1 → Layer 2 → ... → Layer N
+    TF->>Vocab: Logits (scores) over entire vocabulary
+    Vocab->>Output: Sample next token (temperature-controlled)
+    Output->>Input: Append token to sequence
+    Note over Input,Output: Repeat until &lt;stop&gt; token or max tokens reached
+```
+
+<div class="mt-4 text-center text-sm text-gray-400">
+  This loop runs <strong>hundreds to thousands of times</strong> per response — that's why inference dominates latency.
+</div>
+
+---
+
+layout: section
+
+# How the Harness Works
+
+---
+
+layout: center
+
+# What Is a Harness?
+
+<div class="text-sm mt-4 text-gray-300">
+  The harness is the <span class="text-blue-400 font-semibold">orchestration layer</span> between you and the model:
+</div>
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Manages State</div>
+    <div class="text-gray-400">Tracks conversation history, tool results, and context across turns</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Assembles Prompts</div>
+    <div class="text-gray-400">Combines system prompt + tool defs + history + user message</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Parses Output</div>
+    <div class="text-gray-400">Extracts tool calls, function arguments, and streaming text from model responses</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Executes Tools</div>
+    <div class="text-gray-400">Validates permissions, runs bash/fs ops, feeds results back to the model</div>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  OpenCode and Claude Code are <strong class="text-white">different harness implementations</strong> with the same core pattern.
+</div>
+
+---
+
+layout: center
+
+# Harness Architecture
+
+```mermaid
+graph TB
+    User[User]
+    UI[CLI / Terminal UI]
+    H[Harness Core]
+    SP[System Prompt]
+    CH[Conversation History]
+    TR[Tool Registry]
+    MA[Model API Client]
+    Model[LLM Model]
+    Bash[Bash Executor]
+    FS[File System]
+    Web[Web / Search]
+
+    User --> UI
+    UI --> H
+    H --> SP
+    H --> CH
+    H --> MA
+    MA --> Model
+    Model --> MA
+    MA --> H
+    H --> TR
+    TR --> Bash
+    TR --> FS
+    TR --> Web
+    H --> UI
+    UI --> User
+```
+
+---
+
+layout: center
+
+# The Tool Calling Loop
+
+```mermaid
+sequenceDiagram
+    participant M as Model
+    participant H as Harness
+    participant T as Tool
+
+    M->>H: "I need to run: ls src/modules/"
+    H->>H: Validate permission · sandbox · timeout
+    H->>T: Execute ls src/modules/
+    T-->>H: auth/  orders/  payments/
+    H->>M: Append tool result to conversation
+    M->>H: "Now read the auth module files"
+    H->>T: Execute read auth/*.ts
+    T-->>H: File contents
+    H->>M: Append file contents
+    M->>H: "The auth module uses session tokens. I'll refactor..."
+    H->>H: Render final text response
+```
+
+<div class="mt-4 text-sm text-gray-400 grid grid-cols-3 gap-4">
+  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Permission Check</span></div>
+  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Sandboxing</span></div>
+  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Timeouts</span></div>
+</div>
+
+---
+
+layout: center
+
+# Prompt Assembly: What the Model Actually Sees
+
+<div class="mt-6">
+
+```
+┌──────────────────────────────────────┐
+│ System Prompt        (~8K tokens)    │  Role, rules, AGENTS.md, MCP config
+├──────────────────────────────────────┤
+│ Tool Definitions     (~2K tokens)    │  Function schemas (read, write, bash...)
+├──────────────────────────────────────┤
+│ Conversation History (~15K tokens)   │  Prior turns, tool calls, tool results
+├──────────────────────────────────────┤
+│ User Message         (~500 tokens)   │  The prompt you just typed
+└──────────────────────────────────────┘
+              ↓
+      Model Input (~25.5K tokens)
+```
+
+</div>
+
+<div class="mt-6 text-sm text-gray-400">
+  The harness assembles this <strong class="text-white">layered prompt</strong> for every single turn.<br/>
+  Your one-line question is just the tip of the iceberg.
+</div>
+
+---
+
+layout: section
+
+# What Happens When You Press Enter
+
+---
+
+layout: center
+
+# Message Lifecycle: End to End
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant UI as CLI / UI
+    participant H as Harness
+    participant M as Model API
+    participant T as Tools
+
+    U->>UI: Types "fix the login bug"
+    UI->>H: Captures & sends message
+    H->>H: Step 1: Assemble full prompt
+    H->>M: Step 2: POST /v1/messages
+    M->>M: Step 3: Process tokens
+    alt Model requests tool
+        M->>H: Tool call: read_file auth.ts
+        H->>T: Step 4: Execute (post-permission)
+        T-->>H: File contents
+        H->>M: Append result, loop continues
+    end
+    M-->>H: Step 5: Final text + code
+    H->>UI: Parse & format output
+    UI->>U: Step 6: Render response
+```
+
+---
+
+layout: center
+
+# Concrete Example: "Refactor auth to use JWT"
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant H as Harness (OpenCode)
+    participant M as Model (DeepSeek-v4)
+    participant T as Tools
+
+    U->>H: "Refactor the auth module to use JWT"
+    H->>H: Assemble: system prompt + AGENTS.md + tools + history + message
+    H->>M: POST ~25K tokens
+    M->>H: Tool: read_file on app/Modules/Auth/*
+    H->>T: Read 3 auth files
+    T-->>H: [AuthController.php, AuthService.php, AuthMiddleware.php]
+    H->>M: Append file contents (model continues)
+    M->>H: Tool: write_file AuthService.php (JWT implementation)
+    H->>T: Write new service file
+    M->>H: Tool: write_file AuthController.php (updated)
+    H->>T: Write refactored controller
+    M->>H: "Done. Auth module now uses JWT with refresh token rotation."
+    H->>U: Display summary + file diffs
+```
+
+---
+
+layout: center
+
+# Where Does the Time Go?
+
+<div class="mt-6 max-w-lg mx-auto text-sm">
+
+| Stage | Time | % |
+|-------|------|---|
+| Prompt Assembly | ~50ms | < 1% |
+| Network Round Trip | ~200ms | 3% |
+| **Model Inference** | **~4,000ms** | **65%** |
+| Tool Execution | ~1,500ms | 25% |
+| Response Parsing | ~50ms | < 1% |
+| UI Rendering | ~300ms | 5% |
+| **Total** | **~6,100ms** | **100%** |
+
+</div>
+
+<div class="mt-6 text-sm text-gray-400 text-center">
+  <span class="text-blue-400 font-semibold">Key insight:</span> Most time is spent waiting for the model to generate tokens — not in tools or network.<br/>
+  <span class="text-green-400">Streaming masks this:</span> you see tokens appear gradually instead of waiting for the full response.
+</div>
+
+---
+
+layout: section
+
+# Chapter 3
 
 ## Designing Systems for Agent-First Projects
 
@@ -276,7 +671,7 @@ layout: section
 
 layout: section
 
-# Chapter 3
+# Chapter 4
 
 ## Building the PRD
 
@@ -348,7 +743,7 @@ IDEA
 
 layout: section
 
-# Chapter 4
+# Chapter 5
 
 ## Agent Context Files
 
@@ -573,7 +968,7 @@ layout: section
 
 layout: section
 
-# Chapter 5
+# Chapter 6
 
 ## Spec-Driven Development with OpenSpec
 
@@ -863,7 +1258,7 @@ git commit + PR                  ← Spec file committed alongside code
 
 layout: section
 
-# Chapter 6
+# Chapter 7
 
 ## Working With Legacy Projects
 
@@ -971,7 +1366,7 @@ openspec new feature modernize-product-listing
 
 layout: section
 
-# Chapter 7
+# Chapter 8
 
 ## Task Management & Context Preservation
 
@@ -1067,7 +1462,7 @@ Output format: Markdown with checkboxes. Each task is a ## heading.
 
 layout: section
 
-# Chapter 8
+# Chapter 9
 
 ## Project Management with GitHub Projects + CLI
 
@@ -1180,7 +1575,7 @@ done
 
 layout: section
 
-# Chapter 9
+# Chapter 10
 
 ## Anti-Patterns
 
@@ -1261,7 +1656,7 @@ layout: section
 
 layout: section
 
-# Chapter 10
+# Chapter 11
 
 ## Live Build
 
@@ -1325,7 +1720,7 @@ layout: center
 
 layout: section
 
-# Chapter 11
+# Chapter 12
 
 ## The Full Workflow — Summary
 
