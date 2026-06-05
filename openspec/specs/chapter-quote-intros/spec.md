@@ -19,7 +19,7 @@ The presentation SHALL include a quote + description slide immediately after eve
 
 #### Scenario: Quote is visually prominent
 - **WHEN** viewing a chapter quote intro slide
-- **THEN** the quote text is displayed in large, high-contrast white text and the description appears below in muted gray text
+- **THEN** the quote is displayed inside a visually distinct card container with bordered frame, accent left border, subtle background, and decorative quotation mark, clearly separated in style from regular content slides
 
 #### Scenario: All 12 chapters have quote intros
 - **WHEN** the presentation is fully built
