@@ -108,6 +108,20 @@ layout: section
 
 layout: center
 
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"The tool does not replace the craftsman. It multiplies him."
+</div>
+
+<div class="text-gray-400 text-lg">
+Vibe coding hands the hammer to a toddler. Agentic coding hands it to a trained carpenter.
+</div>
+
+</div>
+
+layout: center
+
 # What Is Vibe Coding?
 
 <div class="mt-6 text-center">
@@ -194,7 +208,6 @@ layout: center
   Your value as an engineer moves from <span class="text-white font-semibold">typing code</span> to <span class="text-white font-semibold">designing systems that AI can execute reliably.</span>
 </div>
 
-
 ---
 
 layout: section
@@ -206,6 +219,20 @@ layout: section
 ### Models · Harness · Message Lifecycle
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"The LLM is the brain. The agent is the body."
+</div>
+
+<div class="text-gray-400 text-lg">
+You state what you want in natural language. The LLM parses words into a structured goal.
+</div>
+
+</div>
 
 layout: center
 
@@ -322,11 +349,11 @@ layout: center
 
 <div class="mt-6">
 
-| Model | Context Window | Approx. Pages |
-|-------|---------------|---------------|
-| GPT-4o | 128K tokens | ~260 pages |
-| Claude 4 Sonnet | 200K tokens | ~400 pages |
-| Gemini 2.5 Pro | 1M tokens | ~2,000 pages |
+| Model           | Context Window | Approx. Pages |
+| --------------- | -------------- | ------------- |
+| GPT-4o          | 128K tokens    | ~260 pages    |
+| Claude 4 Sonnet | 200K tokens    | ~400 pages    |
+| Gemini 2.5 Pro  | 1M tokens      | ~2,000 pages  |
 
 </div>
 
@@ -571,15 +598,15 @@ layout: center
 
 <div class="mt-6 max-w-lg mx-auto text-sm">
 
-| Stage | Time | % |
-|-------|------|---|
-| Prompt Assembly | ~50ms | < 1% |
-| Network Round Trip | ~200ms | 3% |
-| **Model Inference** | **~4,000ms** | **65%** |
-| Tool Execution | ~1,500ms | 25% |
-| Response Parsing | ~50ms | < 1% |
-| UI Rendering | ~300ms | 5% |
-| **Total** | **~6,100ms** | **100%** |
+| Stage               | Time         | %        |
+| ------------------- | ------------ | -------- |
+| Prompt Assembly     | ~50ms        | < 1%     |
+| Network Round Trip  | ~200ms       | 3%       |
+| **Model Inference** | **~4,000ms** | **65%**  |
+| Tool Execution      | ~1,500ms     | 25%      |
+| Response Parsing    | ~50ms        | < 1%     |
+| UI Rendering        | ~300ms       | 5%       |
+| **Total**           | **~6,100ms** | **100%** |
 
 </div>
 
@@ -597,6 +624,20 @@ layout: section
 ## Designing Systems for Agent-First Projects
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"A blueprint is cheaper than a rebuild."
+</div>
+
+<div class="text-gray-400 text-lg">
+Define your modules, boundaries, and contracts before the AI writes a single line. The spec is your blueprint.
+</div>
+
+</div>
 
 # Starting a New Project: The Right Questions
 
@@ -677,6 +718,20 @@ layout: section
 
 ---
 
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"Clarity is the cheapest form of speed."
+</div>
+
+<div class="text-gray-400 text-lg">
+A well-written PRD eliminates ambiguity. The agent knows exactly what to build — no guessing, no rework.
+</div>
+
+</div>
+
 # What Is a PRD and Why It Matters for Agents
 
 <div class="grid grid-cols-2 gap-8 mt-6">
@@ -750,6 +805,20 @@ layout: section
 ### AGENTS.md · CLAUDE.md · Hooks · Plugins · MCP
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"Context is not a nice-to-have. It is infrastructure."
+</div>
+
+<div class="text-gray-400 text-lg">
+AGENTS.md and CLAUDE.md are as critical as your CI/CD pipeline. Without them, every session starts from zero.
+</div>
+
+</div>
 
 # AGENTS.md — What Goes In It
 
@@ -973,6 +1042,20 @@ layout: section
 ## Spec-Driven Development with OpenSpec
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"The spec is not paperwork. The spec IS the work."
+</div>
+
+<div class="text-gray-400 text-lg">
+Every feature begins as a spec file. The code is the output, not the starting point.
+</div>
+
+</div>
 
 # What Is OpenSpec?
 
@@ -1264,6 +1347,20 @@ layout: section
 
 ---
 
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"You don't demolish a bridge while cars are crossing it."
+</div>
+
+<div class="text-gray-400 text-lg">
+Legacy projects need the Strangler Fig pattern — new code alongside old, never replacing it all at once.
+</div>
+
+</div>
+
 # Legacy Projects: The Challenge
 
 <div class="grid grid-cols-2 gap-8 mt-6 text-sm">
@@ -1372,6 +1469,20 @@ layout: section
 
 ---
 
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"Small tasks finish. Big tasks drift."
+</div>
+
+<div class="text-gray-400 text-lg">
+Atomic tasks preserve context. One task, one session, one commit. Context never gets lost.
+</div>
+
+</div>
+
 # Why Context Gets Lost (and How to Prevent It)
 
 <div class="grid grid-cols-2 gap-8 mt-6 text-sm">
@@ -1467,6 +1578,20 @@ layout: section
 ## Project Management with GitHub Projects + CLI
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"Automate the scaffolding. Own the architecture."
+</div>
+
+<div class="text-gray-400 text-lg">
+GitHub CLI turns your TASKS.md into a project board. PMs stop writing issues manually.
+</div>
+
+</div>
 
 # From TASKS.md to GitHub Projects
 
@@ -1583,6 +1708,20 @@ layout: section
 
 ---
 
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"Speed without discipline is not engineering."
+</div>
+
+<div class="text-gray-400 text-lg">
+AI coding agents make development 10× faster. Without process, that speed produces broken code, lost context, and runaway cost.
+</div>
+
+</div>
+
 # Anti-Patterns to Avoid (1/2)
 
 <div class="grid grid-cols-1 gap-4 mt-6 text-sm">
@@ -1666,6 +1805,20 @@ layout: section
 
 layout: center
 
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"A working demo is worth a thousand slides."
+</div>
+
+<div class="text-gray-400 text-lg">
+Watch the full pipeline execute in real time — from idea to deployed feature.
+</div>
+
+</div>
+
+layout: center
+
 # 🎯 Live Build Session
 
 <div class="text-center mt-8">
@@ -1725,6 +1878,20 @@ layout: section
 ## The Full Workflow — Summary
 
 ---
+
+layout: center
+
+<div class="text-center">
+
+<div class="text-3xl text-white font-semibold mb-6">
+"The process is the product."
+</div>
+
+<div class="text-gray-400 text-lg">
+A repeatable workflow outlasts any single tool. Ship faster, every time, without cutting corners.
+</div>
+
+</div>
 
 # New Project: Plan Phase
 
