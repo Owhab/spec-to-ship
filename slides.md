@@ -12,6 +12,7 @@ drawings:
   persist: false
 transition: slide-left
 mdc: true
+clicks: true
 ---
 
 # Spec to Ship
@@ -39,17 +40,17 @@ layout: center
 # Who Is This Workshop For?
 
 <div class="grid grid-cols-3 gap-6 mt-8 text-center text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-2xl mb-2">🧱</div>
     <div class="font-semibold">Backend Developers</div>
     <div class="text-gray-400 mt-1">Laravel · Golang · NestJS</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-2xl mb-2">🎨</div>
     <div class="font-semibold">Frontend & Mobile</div>
     <div class="text-gray-400 mt-1">React · Next.js · Flutter · React Native</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-2xl mb-2">📐</div>
     <div class="font-semibold">Designers & PMs</div>
     <div class="text-gray-400 mt-1">Figma · System Design · Delivery</div>
@@ -77,6 +78,7 @@ layout: center
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
   <div>
     <div class="text-green-400 font-semibold mb-2">🧠 THINKING</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>How AI Agents Work (Model · Harness · Lifecycle)</li>
       <li>Vibe Coding vs Agentic Coding</li>
@@ -85,41 +87,49 @@ layout: center
       <li>PRD → Architecture → Tasks pipeline</li>
       <li>Spec-Driven Development with OpenSpec</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-blue-400 font-semibold mb-2">🛠️ BUILDING</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>AGENTS.md · CLAUDE.md · Hooks · MCP</li>
+      <li>Skill Usage for AI Agents</li>
       <li>Working with Legacy Projects</li>
       <li>Task generation & Context Management</li>
       <li>Efficient Token Management</li>
       <li>GitHub Projects + CLI for PM</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-yellow-400 font-semibold mb-2">🚀 SHIPPING</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>Live Build — Audience Chosen App</li>
       <li>Anti-Patterns to Avoid</li>
       <li>Production Checklist</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-red-400 font-semibold mb-2">🎯 OUTCOME</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>A repeatable workflow for every project</li>
       <li>Faster delivery without cutting corners</li>
       <li>Your team aligned on one process</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
 <!--
-Walk through the agenda quickly. Point out the live build at the end — that's the payoff. Mention: 'We've added a new section on how AI agents actually work under the hood.'
+Walk through the agenda quickly. Point out the live build at the end — that's the payoff. Mention: 'We've added new sections on AI agent internals and skill usage for better agent output.'
 -->
 
 <!--
-Walk through the agenda. Mention the live build at the end and the new AI Agent Internals section.
+Walk through the agenda. Mention the live build at the end and new sections on Agent Internals and Skill Usage.
 -->
 
 ---
@@ -142,7 +152,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -178,6 +188,7 @@ layout: center
 <div class="grid grid-cols-2 gap-8 mt-10 text-sm">
   <div>
     <div class="text-green-400 font-semibold mb-3">✅ Where It Works</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Personal side projects</li>
       <li>Prototypes and quick demos</li>
@@ -185,9 +196,11 @@ layout: center
       <li>Exploring an unfamiliar domain</li>
       <li>CEO / non-developer use cases</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-red-400 font-semibold mb-3">❌ Where It Breaks</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Client projects with real requirements</li>
       <li>Team codebases (multiple contributors)</li>
@@ -195,6 +208,7 @@ layout: center
       <li>Systems that need to scale</li>
       <li>Legacy projects with existing logic</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -212,6 +226,8 @@ Read the Karpathy quote. Ask who's done this — most hands go up.
 
 <div class="mt-6 text-sm">
 
+<v-clicks>
+
 |                      | Vibe Coding           | Agentic Coding                |
 | -------------------- | --------------------- | ----------------------------- |
 | **Mindset**          | "AI, surprise me"     | "AI, execute my plan"         |
@@ -223,6 +239,8 @@ Read the Karpathy quote. Ask who's done this — most hands go up.
 | **Team use**         | Solo only             | Full team workflow            |
 | **Legacy project**   | Dangerous             | Controlled and safe           |
 | **Output ownership** | "It just works"       | You own every decision        |
+
+</v-clicks>
 
 </div>
 
@@ -245,7 +263,7 @@ layout: center
 # The Real Shift
 
 <div class="grid grid-cols-3 gap-6 mt-8 text-center">
-  <div class="border border-red-800 rounded-lg p-6 bg-red-950/20">
+  <div v-click class="border border-red-800 rounded-lg p-6 bg-red-950/20">
     <div class="text-red-400 font-bold text-lg mb-3">Before</div>
     <div class="text-sm text-gray-300 space-y-2">
       <div>Write code line by line</div>
@@ -255,7 +273,7 @@ layout: center
     </div>
   </div>
   <div class="flex items-center justify-center text-3xl text-gray-500">→</div>
-  <div class="border border-green-800 rounded-lg p-6 bg-green-950/20">
+  <div v-click class="border border-green-800 rounded-lg p-6 bg-green-950/20">
     <div class="text-green-400 font-bold text-lg mb-3">After</div>
     <div class="text-sm text-gray-300 space-y-2">
       <div>Design systems and specs</div>
@@ -300,7 +318,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -360,19 +378,19 @@ layout: center
 # Agent Components
 
 <div class="grid grid-cols-2 gap-6 mt-6 text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-green-400 font-semibold mb-1">Model</div>
     <div class="text-gray-400">The LLM brain — processes prompts, generates text and tool calls <strong>token by token</strong></div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-1">Harness</div>
     <div class="text-gray-400">The orchestration layer — manages state, assembles prompts, routes tool calls</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-yellow-400 font-semibold mb-1">System Prompt</div>
     <div class="text-gray-400">The agent's "constitution" — defines role, behavior rules, tool capabilities, output format</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-purple-400 font-semibold mb-1">Tools</div>
     <div class="text-gray-400">The agent's hands — file I/O, bash execution, web search, git operations</div>
   </div>
@@ -416,15 +434,15 @@ layout: center
 </div>
 
 <div class="grid grid-cols-3 gap-4 mt-6 text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-green-400 font-semibold mb-2">Tokenization</div>
     <div class="text-gray-400">Text is split into tokens — word pieces or subwords. The model only sees numbers, not text.</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">Context Window</div>
     <div class="text-gray-400">The model's "working memory" — how many tokens it can process at once. Typically 128K-1M tokens.</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-yellow-400 font-semibold mb-2">Autoregressive</div>
     <div class="text-gray-400">Predicts one token at a time. Each new token is fed back as input for the next prediction.</div>
   </div>
@@ -458,7 +476,7 @@ Tokens: ["Ref", "actor", " the", " auth", " module", " to", " use", " J", "WT"]
 
 </div>
 
-<div class="mt-6 text-sm text-gray-400">
+<div v-click class="mt-6 text-sm text-gray-400">
   <span class="text-yellow-400 font-semibold">Why this matters:</span> Every word you type costs tokens. Long conversations = more tokens = higher cost and slower responses.<br/>
   System prompts, tool definitions, and conversation history all consume the context window.
 </div>
@@ -479,21 +497,27 @@ layout: center
 
 <div class="mt-6">
 
+<v-clicks>
+
 | Model           | Context Window | Approx. Pages |
 | --------------- | -------------- | ------------- |
 | GPT-4o          | 128K tokens    | ~260 pages    |
 | Claude 4 Sonnet | 200K tokens    | ~400 pages    |
 | Gemini 2.5 Pro  | 1M tokens      | ~2,000 pages  |
 
+</v-clicks>
+
 </div>
 
 <div class="mt-6 text-sm text-gray-400">
   <div class="text-yellow-400 font-semibold mb-2">Trade-offs</div>
+  <v-clicks>
   <ul class="space-y-1">
     <li>More context = slower response + higher cost</li>
     <li>The model's attention dilutes across very long contexts</li>
     <li>The harness manages this: AGENTS.md files, conversation summarization, smart truncation</li>
   </ul>
+  </v-clicks>
 </div>
 
 <!--
@@ -525,7 +549,7 @@ sequenceDiagram
     Note over Input,Output: Repeat until <stop> token or max tokens reached
 ```
 
-<div class="mt-4 text-center text-sm text-gray-400">
+<div v-click class="mt-4 text-center text-sm text-gray-400">
   This loop runs <strong>hundreds to thousands of times</strong> per response — that's why inference dominates latency.
 </div>
 
@@ -562,19 +586,19 @@ layout: center
 </div>
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">Manages State</div>
     <div class="text-gray-400">Tracks conversation history, tool results, and context across turns</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">Assembles Prompts</div>
     <div class="text-gray-400">Combines system prompt + tool defs + history + user message</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">Parses Output</div>
     <div class="text-gray-400">Extracts tool calls, function arguments, and streaming text from model responses</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">Executes Tools</div>
     <div class="text-gray-400">Validates permissions, runs bash/fs ops, feeds results back to the model</div>
   </div>
@@ -662,9 +686,9 @@ sequenceDiagram
 ```
 
 <div class="mt-4 text-sm text-gray-400 grid grid-cols-3 gap-4">
-  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Permission Check</span></div>
-  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Sandboxing</span></div>
-  <div class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Timeouts</span></div>
+  <div v-click class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Permission Check</span></div>
+  <div v-click class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Sandboxing</span></div>
+  <div v-click class="border border-yellow-800 rounded p-2 bg-yellow-950/20"><span class="text-yellow-400 font-semibold">Timeouts</span></div>
 </div>
 
 <!--
@@ -699,7 +723,7 @@ layout: center
 
 </div>
 
-<div class="mt-6 text-sm text-gray-400">
+<div v-click class="mt-6 text-sm text-gray-400">
   The harness assembles this <strong class="text-white">layered prompt</strong> for every single turn.<br/>
   Your one-line question is just the tip of the iceberg.
 </div>
@@ -808,6 +832,8 @@ layout: center
 
 <div class="mt-6 max-w-lg mx-auto text-sm">
 
+<v-clicks>
+
 | Stage               | Time         | %        |
 | ------------------- | ------------ | -------- |
 | Prompt Assembly     | ~50ms        | < 1%     |
@@ -818,9 +844,11 @@ layout: center
 | UI Rendering        | ~300ms       | 5%       |
 | **Total**           | **~6,100ms** | **100%** |
 
+</v-clicks>
+
 </div>
 
-<div class="mt-6 text-sm text-gray-400 text-center">
+<div v-click class="mt-6 text-sm text-gray-400 text-center">
   <span class="text-blue-400 font-semibold">Key insight:</span> Most time is spent waiting for the model to generate tokens — not in tools or network.<br/>
   <span class="text-green-400">Streaming masks this:</span> you see tokens appear gradually instead of waiting for the full response.
 </div>
@@ -855,7 +883,7 @@ Practical techniques for any AI model. Not theoretical.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-teal-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-teal-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-teal-400/20 mb-2">"</div>
 
@@ -885,7 +913,7 @@ layout: center
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-teal-400 font-semibold mb-2">1. Role Assignment</div>
   <div class="text-gray-400 text-xs mb-1">Before</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Write a REST API endpoint"</div>
@@ -893,7 +921,7 @@ layout: center
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"You are a senior backend engineer. Write a REST API endpoint for user registration with input validation and error handling."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-teal-400 font-semibold mb-2">2. Output Format Constraints</div>
   <div class="text-gray-400 text-xs mb-1">Before</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Explain dependency injection"</div>
@@ -901,7 +929,7 @@ layout: center
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Explain dependency injection. Return: 1) Definition (1 sentence), 2) 3 benefits (bullet list), 3) Code example in TypeScript."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-teal-400 font-semibold mb-2">3. Chain-of-Thought</div>
   <div class="text-gray-400 text-xs mb-1">Before</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Fix this bug"</div>
@@ -909,12 +937,12 @@ layout: center
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Fix this bug. First, identify the root cause. Then explain your reasoning. Finally, provide the fix with a diff."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-teal-400 font-semibold mb-2">4. Few-Shot Examples</div>
   <div class="text-gray-400 text-xs mb-1">Before</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300">"Write a commit message"</div>
   <div class="text-gray-400 text-xs mt-3 mb-1">After</div>
-  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Write a commit message. Follow this format: 'feat: add payment gateway\nfeat: implement Stripe webhook handler'"</div>
+  <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Write a commit message. Follow this format: 'feat: add payment gateway\\nfeat: implement Stripe webhook handler'"</div>
 </div>
 
 </div>
@@ -935,7 +963,7 @@ layout: center
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
 
-<div class="border border-red-900/50 rounded-lg p-4 bg-red-500/5">
+<div v-click class="border border-red-900/50 rounded-lg p-4 bg-red-500/5">
   <div class="text-red-400 font-semibold mb-2">Poor Context</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-gray-300">"Add error handling to the auth module."</div>
   <div class="text-gray-500 text-xs mt-3">
@@ -943,7 +971,7 @@ layout: center
   </div>
 </div>
 
-<div class="border border-green-900/50 rounded-lg p-4 bg-green-500/5">
+<div v-click class="border border-green-900/50 rounded-lg p-4 bg-green-500/5">
   <div class="text-green-400 font-semibold mb-2">Rich Context</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-gray-300">"Add error handling to the auth module in `src/auth/login.ts`. Handle: 1) Network timeout, 2) Invalid token, 3) Rate limiting (HTTP 429). Use existing ErrorHandler from `utils/errors.ts`."</div>
   <div class="text-gray-500 text-xs mt-3">
@@ -982,19 +1010,19 @@ graph LR
 
 <div class="grid grid-cols-3 gap-3 mt-6 text-xs">
 
-<div class="border border-gray-700 rounded-lg p-3">
+<div v-click class="border border-gray-700 rounded-lg p-3">
   <div class="text-gray-400 font-semibold mb-1">Attempt 1</div>
   <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize this React component."</div>
   <div class="text-red-400 mt-2">Result: Generic advice, no code changes.</div>
 </div>
 
-<div class="border border-yellow-700/50 rounded-lg p-3">
+<div v-click class="border border-yellow-700/50 rounded-lg p-3">
   <div class="text-yellow-400 font-semibold mb-1">Attempt 2</div>
   <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize `UserTable.tsx`. Focus on: rendering performance. Use React.memo and useMemo."</div>
   <div class="text-yellow-400 mt-2">Result: Better, but missed virtualization.</div>
 </div>
 
-<div class="border border-green-700/50 rounded-lg p-3">
+<div v-click class="border border-green-700/50 rounded-lg p-3">
   <div class="text-green-400 font-semibold mb-1">Attempt 3</div>
   <div class="bg-gray-800 rounded p-2 text-gray-300">"Optimize `UserTable.tsx` (1000+ rows). Focus on: render perf + virtual scrolling. Use react-window. Show me before/after with benchmarks."</div>
   <div class="text-green-400 mt-2">Result: Production-ready optimization.</div>
@@ -1018,28 +1046,28 @@ layout: center
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-red-400 font-semibold mb-2">Vague Instructions</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Make it better."</div>
   <div class="text-gray-400 text-xs mb-1">Fix</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Improve readability: extract magic numbers, add early returns, reduce nesting to max 3 levels."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-red-400 font-semibold mb-2">Conflicting Constraints</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Make it ultra-secure AND simple enough for a junior dev."</div>
   <div class="text-gray-400 text-xs mb-1">Fix</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">"Prioritize security (OAuth 2.0 + rate limiting). Document the auth flow clearly for onboarding."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-red-400 font-semibold mb-2">Overloaded Single Prompt</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Build the entire auth system: login, register, reset password, 2FA, SSO, and email verification."</div>
   <div class="text-gray-400 text-xs mb-1">Fix</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-green-300">Break into tasks. Start: "Implement login with JWT. Then we'll tackle registration next."</div>
 </div>
 
-<div class="border border-gray-700 rounded-lg p-4">
+<div v-click class="border border-gray-700 rounded-lg p-4">
   <div class="text-red-400 font-semibold mb-2">No Output Boundary</div>
   <div class="bg-gray-800 rounded p-2 text-xs text-red-300 mb-2">"Write documentation."</div>
   <div class="text-gray-400 text-xs mb-1">Fix</div>
@@ -1111,7 +1139,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -1140,6 +1168,7 @@ Architecture before code. Always. Rebuild costs 10x upfront design.
 <div class="grid grid-cols-2 gap-8 mt-6 text-sm">
   <div>
     <div class="text-blue-400 font-semibold mb-3">📋 Before You Write a Single Prompt</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>What problem does this product solve?</li>
       <li>Who are the users and what are their flows?</li>
@@ -1149,9 +1178,11 @@ Architecture before code. Always. Rebuild costs 10x upfront design.
       <li>What is the deployment environment?</li>
       <li>What does "done" look like for v1?</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-yellow-400 font-semibold mb-3">⚠️ Common Mistakes</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Starting to code before defining modules</li>
       <li>No database schema before first model</li>
@@ -1160,6 +1191,7 @@ Architecture before code. Always. Rebuild costs 10x upfront design.
       <li>No error handling strategy upfront</li>
       <li>Undefined API contract between frontend/backend</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -1176,8 +1208,9 @@ These questions prevent chaos. Answers become AGENTS.md.
 # Scalable System Design Checklist
 
 <div class="grid grid-cols-3 gap-4 mt-6 text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-purple-400 font-semibold mb-2">🗄️ Data Layer</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>Schema designed before code</li>
       <li>Migrations-only approach</li>
@@ -1185,9 +1218,11 @@ These questions prevent chaos. Answers become AGENTS.md.
       <li>Soft deletes considered</li>
       <li>Multi-tenant boundaries set</li>
     </ul>
+    </v-clicks>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">🔌 API & Services</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>RESTful conventions agreed on</li>
       <li>Auth strategy (JWT / session)</li>
@@ -1195,9 +1230,11 @@ These questions prevent chaos. Answers become AGENTS.md.
       <li>Versioning considered</li>
       <li>Error response contract defined</li>
     </ul>
+    </v-clicks>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-green-400 font-semibold mb-2">🏗️ Architecture</div>
+    <v-clicks>
     <ul class="space-y-1 text-gray-300">
       <li>Monorepo vs polyrepo</li>
       <li>Module boundaries clear</li>
@@ -1205,6 +1242,7 @@ These questions prevent chaos. Answers become AGENTS.md.
       <li>Logging & observability</li>
       <li>CI/CD plan</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -1240,7 +1278,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -1269,6 +1307,7 @@ Ambiguity is the enemy of AI agents. Clear PRD = predictable output.
 <div class="grid grid-cols-2 gap-8 mt-6">
   <div class="text-sm">
     <div class="text-green-400 font-semibold mb-3">A good PRD contains:</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li><span class="text-white">Problem Statement</span> — what pain are we solving</li>
       <li><span class="text-white">Target Users</span> — personas and their goals</li>
@@ -1279,9 +1318,11 @@ Ambiguity is the enemy of AI agents. Clear PRD = predictable output.
       <li><span class="text-white">Tech Stack Decision</span> — framework, DB, hosting</li>
       <li><span class="text-white">Acceptance Criteria</span> — per feature</li>
     </ul>
+    </v-clicks>
   </div>
   <div class="text-sm">
     <div class="text-blue-400 font-semibold mb-3">Why PRD is the agent's anchor:</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Agent has no memory between sessions</li>
       <li>PRD becomes the single source of truth</li>
@@ -1290,6 +1331,7 @@ Ambiguity is the enemy of AI agents. Clear PRD = predictable output.
       <li>Reviewable by PM, designer, and developer</li>
       <li>Maps directly to GitHub Issues / Milestones</li>
     </ul>
+    </v-clicks>
     <div class="mt-4 border border-yellow-700 rounded p-3 bg-yellow-950/20 text-yellow-300">
       💡 Prompt Claude to generate your PRD from a brief — then review and refine it before any code is written.
     </div>
@@ -1320,15 +1362,15 @@ IDEA
 ```
 
 <div class="mt-6 grid grid-cols-3 gap-4 text-sm">
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-green-400 font-semibold">PRD.md</div>
     <div class="text-gray-400 mt-1">What to build and why. Business logic. User flows.</div>
   </div>
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-blue-400 font-semibold">ARCHITECTURE.md</div>
     <div class="text-gray-400 mt-1">How to build it. Tech decisions. Module map. Schema outline.</div>
   </div>
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-yellow-400 font-semibold">TASKS.md</div>
     <div class="text-gray-400 mt-1">Atomic, ordered tasks with context. One task = one agent session.</div>
   </div>
@@ -1364,7 +1406,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -1473,10 +1515,14 @@ Onboarding doc analogy. Engineer who forgets overnight.
 
 <div class="text-yellow-400 font-semibold mb-2">Difference: AGENTS.md vs CLAUDE.md</div>
 
+<v-clicks>
+
 |             | AGENTS.md           | CLAUDE.md                     |
 | ----------- | ------------------- | ----------------------------- |
 | **Scope**   | Generic — any agent | Claude Code specific          |
 | **Purpose** | Conventions & stack | Behaviors, permissions, hooks |
+
+</v-clicks>
 
 ```markdown
 # CLAUDE.md
@@ -1563,6 +1609,7 @@ Hooks = automation. PostToolUse auto-runs lint.
   MCP lets your AI agent connect to external tools and services — databases, APIs, browsers, file systems — without leaving the conversation.
 </div>
 <div class="text-green-400 font-semibold mb-2">Useful MCP Servers for Your Stack</div>
+<v-clicks>
 <ul class="space-y-1 text-gray-300">
   <li>🗄️ <span class="text-white">postgres</span> — query your DB directly</li>
   <li>🌐 <span class="text-white">fetch / browser</span> — read docs, test APIs</li>
@@ -1571,6 +1618,7 @@ Hooks = automation. PostToolUse auto-runs lint.
   <li>🔍 <span class="text-white">sequential-thinking</span> — structured reasoning</li>
   <li>🧪 <span class="text-white">puppeteer</span> — browser automation / testing</li>
 </ul>
+</v-clicks>
 
 </div>
 
@@ -1630,15 +1678,15 @@ Just command + args. Agent can query DB, create issues.
   <div class="text-gray-300 mb-4">Claude Code can spawn subagents to work on isolated tasks in parallel — like assigning different modules to different engineers.</div>
 
   <div class="grid grid-cols-3 gap-4">
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-blue-400 font-semibold mb-2">Orchestrator Agent</div>
       <div class="text-gray-400 text-xs">Reads PRD, breaks into parallel workstreams, assigns to subagents, reviews and integrates output</div>
     </div>
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-green-400 font-semibold mb-2">Subagent A</div>
       <div class="text-gray-400 text-xs">Builds Auth Module (models, migrations, controllers, tests)</div>
     </div>
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-green-400 font-semibold mb-2">Subagent B</div>
       <div class="text-gray-400 text-xs">Builds API endpoints for Orders module independently</div>
     </div>
@@ -1663,6 +1711,351 @@ layout: section
 
 # Chapter 7
 
+## Skill Usage for AI Agents
+
+### Reusable Instruction Packs for Better Output
+
+<!--
+This chapter connects context files (Ch 6) to reusable skills. Frame it: AGENTS.md is project context, skills are task-specific context you can reuse across projects. The audience has already learned about AGENTS.md, MCP, and subagents — skills complete the toolkit.
+-->
+
+<!--
+Transition. Frame skills as the next level beyond AGENTS.md.
+-->
+
+---
+layout: quote
+---
+
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-teal-400 bg-white/5 max-w-2xl mx-auto p-8">
+
+<div class="text-6xl text-teal-400/20 mb-2">"</div>
+
+<div class="text-2xl text-white font-semibold">
+"Skills turn a generalist agent into a specialist — on demand."
+</div>
+
+<div class="text-gray-400 text-lg mt-4">
+A skill is a reusable knowledge pack. Write it once, load it when the task demands it. Stop copy-pasting the same instructions into every prompt.
+</div>
+
+</div>
+
+<!--
+Let this land. The key concept: skills = reusable context. You don't repeat yourself. The agent loads the right expertise for the right job. Ask: "How many of you have copy-pasted the same long prompt into multiple sessions?" That's the problem skills solve.
+-->
+
+<!--
+Let this land. Skills = reusable context, not repeated prompts.
+-->
+
+---
+layout: center
+---
+
+# What Are Skills?
+
+<div class="text-sm mt-4 text-gray-300 mb-4">
+  A <span class="text-teal-400 font-semibold">skill</span> is a reusable, domain-specific instruction bundle that gives AI agents specialized knowledge, workflows, and constraints — <em>on demand</em>.
+</div>
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">Skills Are</div>
+    <v-clicks>
+    <ul class="space-y-1 text-gray-300">
+      <li>Reusable across sessions and projects</li>
+      <li>Loadable on demand (only when needed)</li>
+      <li>Domain-specific (one domain per skill)</li>
+      <li>Self-contained: instructions + tools + rules</li>
+      <li>Write once, share across your team</li>
+    </ul>
+    </v-clicks>
+  </div>
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Skills vs AGENTS.md</div>
+    <v-clicks>
+    <table class="text-xs w-full">
+      <thead>
+        <tr class="border-b border-gray-700 text-gray-400">
+          <th class="py-1 text-left"></th>
+          <th class="py-1 text-left">AGENTS.md</th>
+          <th class="py-1 text-left">Skills</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-300">
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Scope</td>
+          <td class="py-1">Project-wide</td>
+          <td class="py-1">Task-specific</td>
+        </tr>
+        <tr class="border-b border-gray-800">
+          <td class="py-1">Loaded</td>
+          <td class="py-1">Always (every session)</td>
+          <td class="py-1">On demand</td>
+        </tr>
+        <tr>
+          <td class="py-1">Content</td>
+          <td class="py-1">Stack, conventions, module map</td>
+          <td class="py-1">Workflows, tools, domain rules</td>
+        </tr>
+      </tbody>
+    </table>
+    </v-clicks>
+  </div>
+</div>
+
+<div class="mt-4 text-center text-gray-400 text-sm">
+  AGENTS.md is your project's constitution. Skills are the specialist training you load for specific missions.
+</div>
+
+<!--
+Define skills clearly. Contrast with AGENTS.md — this is the key framing. The audience already knows AGENTS.md from Ch 6. Skills are the next layer: specialized, on-demand, reusable. Use the table to make the distinction concrete.
+-->
+
+<!--
+Define skills. Contrast with AGENTS.md. Skills = specialist training.
+-->
+
+---
+layout: center
+---
+
+# Benefits of Skills
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-2">Consistency</div>
+    <div class="text-gray-400">Same rules applied every time. Every team member loads the same skill and gets consistent output. No drift across sessions.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Reusability</div>
+    <div class="text-gray-400">Write once, use across projects and teams. A well-crafted skill for Laravel testing works in every Laravel project.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-yellow-400 font-semibold mb-2">Token Efficiency</div>
+    <div class="text-gray-400">Specialized instructions loaded only when needed — not bloating every session's system prompt. Save ~30-50% on context costs for domain-specific tasks.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">Better Output Quality</div>
+    <div class="text-gray-400">Domain-specific context produces more accurate, idiomatic results. A skill loaded with framework conventions prevents the agent from guessing patterns.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4 col-span-2">
+    <div class="text-teal-400 font-semibold mb-2">No More Copy-Paste Prompts</div>
+    <div class="text-gray-400">Stop copying the same 500-word instruction block into every prompt. Load the skill. The agent reads it automatically.</div>
+  </div>
+
+</div>
+
+<!--
+Five benefits, four in a 2x2 grid plus one full-width. Emphasize token efficiency — this is the concrete cost-saving argument. Ask: "Who has a saved text file or notes app with prompts you copy-paste?" Skills eliminate that.
+-->
+
+<!--
+Five benefits. Token efficiency is the concrete cost argument.
+-->
+
+---
+layout: center
+---
+
+# How to Use Skills Properly
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">1. Load Early</div>
+    <div class="text-gray-400">Load relevant skills before starting complex tasks in that domain. The agent needs the context from the first prompt, not halfway through.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">2. Match Skills to Tasks</div>
+    <div class="text-gray-400">Load the right skill for the right job. Don't load every skill you have — pick the ones relevant to the current task.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">3. Chain Skills Sequentially</div>
+    <div class="text-gray-400">Use output of one skill as input context for the next. Example: spec-writing skill → implementation skill → review skill.</div>
+  </div>
+
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">4. Unload When Done</div>
+    <div class="text-gray-400">Unload skills when the task is complete. Avoid context pollution from irrelevant specializations in subsequent tasks.</div>
+  </div>
+
+</div>
+
+<div class="mt-6 text-sm text-gray-300">
+  <strong class="text-white">Without Skills:</strong><br/>
+  <span class="text-gray-400">"Write tests for the auth module."</span> → Agent guesses testing framework, conventions, and file structure.<br/><br/>
+  <strong class="text-white">With Skills:</strong><br/>
+  <span class="text-gray-400">Load: <code>skill: laravel-testing</code> → "Write tests for the auth module."</span> → Agent uses Pest PHP, follows project conventions, creates files in correct directories.
+</div>
+
+<!--
+Four patterns. The before/after example at the bottom is the most important part of this slide — it shows the concrete difference. Point at it. Ask the audience to spot the difference in output quality.
+-->
+
+<!--
+Four patterns + before/after. The concrete difference is key.
+-->
+
+---
+layout: center
+---
+
+# Authoring Skills
+
+<div class="text-sm mt-4 text-gray-300">
+  Writing a skill is <span class="text-teal-400 font-semibold">prompt engineering at scale</span> — a set of instructions you write once and reuse forever.
+</div>
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+  <div>
+    <div class="text-teal-400 font-semibold mb-3">Principles</div>
+    <v-clicks>
+    <ul class="space-y-2 text-gray-300">
+      <li><span class="text-white">Focused Scope</span> — One domain per skill. Don't pack frontend and backend into one file.</li>
+      <li><span class="text-white">Clear Constraints</span> — Be explicit about rules, forbidden patterns, and expected output format.</li>
+      <li><span class="text-white">Tool Instructions</span> — Tell the agent which tools to use and how to use them for this domain.</li>
+      <li><span class="text-white">Provide Examples</span> — Show the expected output format and style inline.</li>
+      <li><span class="text-white">Version & Update</span> — Skills are living documents. Update them based on output quality feedback.</li>
+    </ul>
+    </v-clicks>
+  </div>
+
+  <div>
+    <div class="text-teal-400 font-semibold mb-3">Simplified Template</div>
+
+```markdown
+# Skill: Laravel Testing
+
+## Context
+You are writing tests for a Laravel app.
+
+## Rules
+- Use Pest PHP, not PHPUnit
+- Tests in tests/Feature/ directory
+- Each test: arrange → act → assert
+
+## Tools
+- Use `php artisan test --filter=...`
+- Read existing tests for conventions
+
+## Example
+test('user can login with valid creds', function () {
+    $user = User::factory()->create();
+    $response = $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ]);
+    $response->assertRedirect('/dashboard');
+});
+```
+  </div>
+
+</div>
+
+<!--
+The skill template is the showcase. Walk through it: Context, Rules, Tools, Example. This is what a well-authored skill looks like. Mention: "This is a simplified view. Both OpenCode and Claude Code have their own skill schemas, but the principles are universal."
+-->
+
+<!--
+The template is the showcase. Principles apply universally.
+-->
+
+---
+layout: center
+---
+
+# Skill Anti-Patterns
+
+<div class="grid grid-cols-1 gap-4 mt-6 text-sm">
+
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">Overloading a Single Skill</div>
+    <div class="text-gray-400 mb-2">"Let me put testing, deployment, auth conventions, and code style all in one skill." — The agent gets confused. Unrelated domains dilute each other.</div>
+    <div class="text-green-400 text-xs">One domain per skill. Split into: laravel-testing, laravel-deployment, laravel-auth-conventions.</div>
+  </div>
+
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">Never Updating Skills</div>
+    <div class="text-gray-400 mb-2">Skills written 6 months ago. The framework upgraded, conventions changed, but the skill still tells the agent to use deprecated patterns.</div>
+    <div class="text-green-400 text-xs">Treat skills like dependencies. Review and update every sprint. Version them alongside your code.</div>
+  </div>
+
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">Loading Too Many Skills at Once</div>
+    <div class="text-gray-400 mb-2">Loading 8 skills before a simple bug fix. The context window fills with irrelevant instructions. The agent gets contradictory guidance or ignores most of them.</div>
+    <div class="text-green-400 text-xs">Load only skills relevant to the current task. 2-3 skills max per session. Unload when switching domains.</div>
+  </div>
+
+  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+    <div class="text-red-400 font-semibold mb-2">Vague or Generic Skills</div>
+    <div class="text-gray-400 mb-2">"Write good code." — A skill this vague provides no value. The agent already knows to write good code. Skills need specific, domain-level instructions.</div>
+    <div class="text-green-400 text-xs">Be concrete. "Use repository pattern with interface contracts. Controller methods max 7 lines. All queries go through Service layer."</div>
+  </div>
+
+</div>
+
+<!--
+Anti-patterns are crowd favorites. Each one with a red/green fix format. The "Loading Too Many" one is especially important — it ties back to token management from Ch 11. Connect the dots.
+-->
+
+<!--
+Anti-patterns. "Loading too many" ties back to token management.
+-->
+
+---
+layout: center
+---
+
+# Skill Usage: Key Takeaways
+
+<div class="mt-6 space-y-4 text-sm">
+
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-1">1. Skills Are Reusable Instruction Packs</div>
+    <div class="text-gray-400 text-xs">Write domain-specific expertise once. Load it on demand. Share it across your team and across projects. AGENTS.md is your constitution; skills are your specialist training.</div>
+  </div>
+
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-1">2. Load the Right Skill for the Right Task</div>
+    <div class="text-gray-400 text-xs">Match skills to the domain you're working in. 2-3 relevant skills per session is the sweet spot. Unload when switching domains to keep the context window clean.</div>
+  </div>
+
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-1">3. Author Focused, Domain-Specific Skills</div>
+    <div class="text-gray-400 text-xs">One domain per skill. Be specific about constraints, tools, and expected patterns. Include examples. Update skills every sprint as your project evolves.</div>
+  </div>
+
+  <div class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-1">4. Skills Compound</div>
+    <div class="text-gray-400 text-xs">A good skill library speeds up every future task. Each skill you write makes the next one easier. Both OpenCode and Claude Code support skills — the principles are universal.</div>
+  </div>
+
+</div>
+
+<!--
+Close the chapter with 4 takeaways. Connect back to Ch 6 (AGENTS.md) and forward to Ch 8 (OpenSpec). Skills are the bridge: reusable context you plug into a spec-driven workflow. End with: "Skills compound. Start small. Write one skill this week."
+-->
+
+<!--
+Close with 4 takeaways. Skills compound. Start small.
+-->
+
+---
+layout: section
+---
+
+# Chapter 8
+
 ## Spec-Driven Development with OpenSpec
 
 <!--
@@ -1677,7 +2070,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -1710,12 +2103,14 @@ The mindshift: specs aren't bureaucracy, they're the INPUT.
       OpenSpec is a structured workflow where every feature starts as a <strong class="text-white">specification file</strong> — not a prompt, not a ticket, not a vague idea.
     </div>
     <div class="text-gray-300">The spec file becomes:</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300 mt-2">
       <li>📄 The single source of truth for a feature</li>
       <li>🤖 The input the agent uses to generate code</li>
       <li>✅ The acceptance criteria for review</li>
       <li>📚 The documentation that stays in the repo</li>
     </ul>
+    </v-clicks>
     <div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300">
       <strong>Spec-Driven ≠ Writing docs for the sake of it.</strong><br/>
       Your spec IS the work. The code is the output.
@@ -1723,6 +2118,7 @@ The mindshift: specs aren't bureaucracy, they're the INPUT.
   </div>
   <div>
     <div class="text-blue-400 font-semibold mb-3">Spec-Driven vs Vibe Coding</div>
+    <v-clicks>
     <table class="text-xs w-full">
       <thead>
         <tr class="border-b border-gray-700 text-gray-400">
@@ -1759,6 +2155,7 @@ The mindshift: specs aren't bureaucracy, they're the INPUT.
         </tr>
       </tbody>
     </table>
+    </v-clicks>
   </div>
 </div>
 
@@ -1946,15 +2343,15 @@ git commit + PR                  ← Spec file committed alongside code
 ```
 
 <div class="mt-6 grid grid-cols-3 gap-4 text-sm">
-  <div class="border border-green-700 rounded p-3 bg-green-950/20">
+  <div v-click class="border border-green-700 rounded p-3 bg-green-950/20">
     <div class="text-green-400 font-semibold">Spec as PR Description</div>
     <div class="text-gray-300 mt-1 text-xs">Paste the spec into your PR template. Reviewer immediately understands intent + acceptance criteria.</div>
   </div>
-  <div class="border border-blue-700 rounded p-3 bg-blue-950/20">
+  <div v-click class="border border-blue-700 rounded p-3 bg-blue-950/20">
     <div class="text-blue-400 font-semibold">Spec as Documentation</div>
     <div class="text-gray-300 mt-1 text-xs">Specs stay in the repo. Future engineers understand why a decision was made, not just what.</div>
   </div>
-  <div class="border border-yellow-700 rounded p-3 bg-yellow-950/20">
+  <div v-click class="border border-yellow-700 rounded p-3 bg-yellow-950/20">
     <div class="text-yellow-400 font-semibold">Spec as Test Plan</div>
     <div class="text-gray-300 mt-1 text-xs">Acceptance criteria map directly to test cases. The agent can generate tests from the spec itself.</div>
   </div>
@@ -2041,7 +2438,7 @@ Concrete examples for Laravel and Next.js.
 layout: section
 ---
 
-# Chapter 8
+# Chapter 9
 
 ## Working With Legacy Projects
 
@@ -2057,7 +2454,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -2086,6 +2483,7 @@ Strangler Fig in one sentence. New code alongside old.
 <div class="grid grid-cols-2 gap-8 mt-6 text-sm">
   <div>
     <div class="text-red-400 font-semibold mb-3">Why legacy projects are risky with AI</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Agent doesn't know what "normal" looks like in this codebase</li>
       <li>Undocumented business logic hidden in old code</li>
@@ -2094,12 +2492,14 @@ Strangler Fig in one sentence. New code alongside old.
       <li>Side effects in unexpected places</li>
       <li>Agents may "fix" things that shouldn't be fixed</li>
     </ul>
+    </v-clicks>
     <div class="mt-4 border border-red-700 rounded p-3 bg-red-950/20 text-red-300 text-xs">
       ❌ Never ask an agent to "refactor the codebase" on a legacy project without strict constraints.
     </div>
   </div>
   <div>
     <div class="text-green-400 font-semibold mb-3">The safe approach</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li><span class="text-white">Audit first</span> — document what exists before touching it</li>
       <li><span class="text-white">Map the codebase</span> — ask agent to read and describe modules</li>
@@ -2108,6 +2508,7 @@ Strangler Fig in one sentence. New code alongside old.
       <li><span class="text-white">Scope strictly</span> — one module, one task at a time</li>
       <li><span class="text-white">Do Not Touch list</span> — explicitly in AGENTS.md</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -2215,7 +2616,7 @@ Emphasize key points. Connect to workshop narrative.
 layout: section
 ---
 
-# Chapter 9
+# Chapter 10
 
 ## Task Management & Context Preservation
 
@@ -2231,7 +2632,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -2260,6 +2661,7 @@ Atomic task principle. Context bounded by task size.
 <div class="grid grid-cols-2 gap-8 mt-6 text-sm">
   <div>
     <div class="text-red-400 font-semibold mb-3">What causes context loss</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>Long session — agent forgets early decisions</li>
       <li>One giant task instead of atomic tasks</li>
@@ -2267,9 +2669,11 @@ Atomic task principle. Context bounded by task size.
       <li>Starting a new session without re-anchoring</li>
       <li>No AGENTS.md — conventions re-invented each time</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-green-400 font-semibold mb-3">How to preserve context</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>AGENTS.md read at the start of every session</li>
       <li>Each task scoped to 1 feature / 1 module</li>
@@ -2277,6 +2681,7 @@ Atomic task principle. Context bounded by task size.
       <li>Agent writes a summary at end of each task</li>
       <li>Commit after every completed task</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -2352,7 +2757,7 @@ Output format: Markdown with checkboxes. Each task is a ## heading.
 ```
 
 <div class="mt-4 border border-blue-700 rounded p-3 bg-blue-950/20 text-blue-300">
-  📌 TASKS.md becomes your <strong>project board in text form</strong>. It is also the input to your GitHub Issues generator (see Chapter 8).
+  📌 TASKS.md becomes your <strong>project board in text form</strong>. It is also the input to your GitHub Issues generator (see Chapter 12).
 </div>
 
 </div>
@@ -2369,7 +2774,7 @@ Give Claude PRD + Architecture, get TASKS.md.
 layout: section
 ---
 
-# Chapter 10
+# Chapter 11
 
 ## Efficient Token Management
 
@@ -2381,7 +2786,7 @@ Token management is a practical skill. Every team using AI agents faces this. Sh
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-yellow-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-yellow-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-yellow-400/20 mb-2">"</div>
 
@@ -2407,6 +2812,8 @@ layout: center
 
 <div class="mt-6">
 
+<v-clicks>
+
 | Component | Tokens | % of Budget |
 |-----------|--------|-------------|
 | System Prompt + AGENTS.md | ~8,000 | 32% |
@@ -2416,6 +2823,8 @@ layout: center
 | Your Message | ~500 | 2% |
 | Model Output | ~500 | 2% |
 | **Total per turn** | **~25,000** | **100%** |
+
+</v-clicks>
 
 </div>
 
@@ -2434,19 +2843,19 @@ layout: center
 # Token Reduction Strategies
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-green-400 font-semibold mb-2">1. Lean AGENTS.md</div>
     <div class="text-gray-400">Every line in AGENTS.md is read every session. Keep it under 300 lines. Remove outdated conventions.</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-blue-400 font-semibold mb-2">2. Selective File Reads</div>
     <div class="text-gray-400">Don't let the agent read entire directories. Scope file reads to the specific module or function.</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-yellow-400 font-semibold mb-2">3. Conversation Summarization</div>
     <div class="text-gray-400">After 20+ turns, ask the agent to summarize the conversation. Start a fresh session with the summary.</div>
   </div>
-  <div class="border border-gray-700 rounded-lg p-4">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
     <div class="text-purple-400 font-semibold mb-2">4. Scoped Task Definitions</div>
     <div class="text-gray-400">Atomic tasks = fewer turns per session. Complete the task, commit, start fresh. Context stays bounded.</div>
   </div>
@@ -2468,21 +2877,27 @@ layout: center
 
 <div class="mt-6">
 
+<v-clicks>
+
 | Strategy | Tokens | Quality | When to Use |
 |----------|--------|---------|-------------|
 | **Full Context** | 25K/turn | Highest | Critical features, complex refactors |
 | **Summarized** | 8K/turn | Good | Ongoing work, continue after break |
 | **Fresh Session** | 5K/turn | Baseline | Simple tasks, bug fixes, new features |
 
+</v-clicks>
+
 </div>
 
 <div class="mt-6 text-sm text-gray-400">
   <div class="text-yellow-400 font-semibold mb-2">The Discipline:</div>
+  <v-clicks>
   <ul class="space-y-1">
     <li><span class="text-white">Summarize</span> at natural breakpoints (feature complete, end of day)</li>
     <li><span class="text-white">Reset</span> between unrelated tasks — don't carry baggage across features</li>
     <li><span class="text-white">Full context</span> only when the task genuinely needs all prior decisions</li>
   </ul>
+  </v-clicks>
 </div>
 
 <div class="mt-4 text-center text-sm text-gray-400">
@@ -2498,7 +2913,7 @@ The comparison table makes it concrete. Full context = expensive but complete. S
 layout: section
 ---
 
-# Chapter 11
+# Chapter 12
 
 ## Project Management with GitHub Projects + CLI
 
@@ -2514,7 +2929,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -2543,6 +2958,7 @@ PMs: you define TASKS.md, CLI automates the rest.
 <div class="text-sm mt-6">
 
 <div class="text-green-400 font-semibold mb-3">The PM Workflow</div>
+<v-clicks>
 <ol class="space-y-2 text-gray-300">
   <li><span class="text-white">1.</span> Claude generates TASKS.md from PRD</li>
   <li><span class="text-white">2.</span> PM reviews and approves task list</li>
@@ -2551,6 +2967,7 @@ PMs: you define TASKS.md, CLI automates the rest.
   <li><span class="text-white">5.</span> Developer picks task → agent executes</li>
   <li><span class="text-white">6.</span> PR links to issue → auto-close on merge</li>
 </ol>
+</v-clicks>
 <div class="mt-4 border border-green-700 rounded p-3 bg-green-950/20 text-green-300 text-xs">
   PMs never need to write issues manually. Developers get atomic, well-scoped tasks. Everyone stays aligned.
 </div>
@@ -2677,7 +3094,7 @@ One command populates the entire sprint board.
 layout: section
 ---
 
-# Chapter 12
+# Chapter 13
 
 ## Anti-Patterns
 
@@ -2695,7 +3112,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -2722,17 +3139,17 @@ Core warning: speed without process = chaos.
 # Anti-Patterns to Avoid (1/2)
 
 <div class="grid grid-cols-1 gap-4 mt-6 text-sm">
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ "One Giant Task"</div>
     <div class="text-gray-400">"Build the entire auth system" → agent loses context halfway, produces inconsistent code, impossible to review</div>
     <div class="text-green-400 mt-2 text-xs">✅ Break into: schema → service → controller → middleware → tests</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ No AGENTS.md</div>
     <div class="text-gray-400">Agent re-invents conventions every session. Tab vs spaces. Snake vs camel. Response formats drift across modules.</div>
     <div class="text-green-400 mt-2 text-xs">✅ AGENTS.md is non-negotiable. Write it before the first task.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Not Reviewing Generated Code</div>
     <div class="text-gray-400">Agent output is a first draft. Trusting it blindly in production leads to security holes, N+1 queries, and missed edge cases.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Every PR is reviewed. Spec defines acceptance criteria. Tests must pass.</div>
@@ -2752,17 +3169,17 @@ Crowd favorite. Ask: 'Which of these have you done?'
 # Anti-Patterns to Avoid (2/2)
 
 <div class="grid grid-cols-1 gap-4 mt-6 text-sm">
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Vibe Coding a Legacy Project</div>
     <div class="text-gray-400">"Refactor the payments module" without constraints. Agent breaks things it doesn't understand. No tests catch it.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Audit → Do Not Touch list → Strangler Fig → tests first.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ No Spec Before Coding</div>
     <div class="text-gray-400">Jumping straight to prompts without a spec means the agent defines the feature. You accept whatever it ships.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Spec defines the feature. Agent implements. Always.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Ignoring Failed Tests</div>
     <div class="text-gray-400">"Tests can be fixed later." Agentic sessions compound on broken foundations. Technical debt multiplies fast.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Failing tests block the next task. No exceptions.</div>
@@ -2782,22 +3199,22 @@ Crowd favorite. Ask: 'Which of these have you done?'
 # More Anti-Patterns
 
 <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Using Agent as a Search Engine</div>
     <div class="text-gray-400">"How do I implement X?" — use docs/search for research. Agent sessions are for execution, not learning.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Research separately. Come to agent with a spec, not a question.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ No Commit Discipline</div>
     <div class="text-gray-400">Not committing after each completed task. One bad session corrupts 10 tasks worth of work with no clean rollback.</div>
     <div class="text-green-400 mt-2 text-xs">✅ Commit after every completed task. Hooks can auto-commit on task close.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Outdated AGENTS.md</div>
     <div class="text-gray-400">Codebase evolved, AGENTS.md didn't. Agent writes code against stale conventions or touches deprecated paths.</div>
     <div class="text-green-400 mt-2 text-xs">✅ AGENTS.md is a living document. Update it every sprint.</div>
   </div>
-  <div class="border border-red-800 rounded-lg p-4 bg-red-950/10">
+  <div v-click class="border border-red-800 rounded-lg p-4 bg-red-950/10">
     <div class="text-red-400 font-semibold mb-2">❌ Skipping Task Decomposition for PMs</div>
     <div class="text-gray-400">PMs assigning "Build checkout" instead of 12 atomic tasks. Agents can't estimate or parallelize vague work.</div>
     <div class="text-green-400 mt-2 text-xs">✅ PM + Claude generate TASKS.md together. PM owns approval, not authorship.</div>
@@ -2816,7 +3233,7 @@ Crowd favorite. Ask: 'Which of these have you done?'
 layout: section
 ---
 
-# Chapter 13
+# Chapter 14
 
 ## Live Build
 
@@ -2834,7 +3251,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -2868,17 +3285,17 @@ layout: center
   </div>
 
   <div class="grid grid-cols-3 gap-4 text-sm mt-8">
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-gray-400 mb-2">Step 1</div>
       <div class="text-white font-semibold">Pick the Idea</div>
       <div class="text-gray-400 text-xs mt-1">Audience votes on what to build</div>
     </div>
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-gray-400 mb-2">Step 2</div>
       <div class="text-white font-semibold">Build the Spec</div>
       <div class="text-gray-400 text-xs mt-1">PRD → Architecture → AGENTS.md → Tasks</div>
     </div>
-    <div class="border border-gray-700 rounded-lg p-4">
+    <div v-click class="border border-gray-700 rounded-lg p-4">
       <div class="text-gray-400 mb-2">Step 3</div>
       <div class="text-white font-semibold">Execute with Agent</div>
       <div class="text-gray-400 text-xs mt-1">Claude Code / OpenCode live execution</div>
@@ -2930,7 +3347,7 @@ Build energy! Ask audience for app ideas. Pick one demoable in 10-15 min.
 layout: section
 ---
 
-# Chapter 14
+# Chapter 15
 
 ## The Full Workflow — Summary
 
@@ -2946,7 +3363,7 @@ Transition. Give audience a moment to absorb the chapter title.
 layout: quote
 ---
 
-<div class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
+<div v-click class="border border-gray-700 rounded-lg border-l-4 border-l-blue-400 bg-white/5 max-w-2xl mx-auto p-8">
 
 <div class="text-6xl text-blue-400/20 mb-2">"</div>
 
@@ -3035,12 +3452,15 @@ Steps 7-9: execute and ship. The development rhythm.
 <div class="grid grid-cols-2 gap-6 mt-6 text-sm">
   <div>
     <div class="text-green-400 font-semibold mb-3">🤖 Agentic Coding Tools</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li><span class="text-white">Claude Code</span> — claude.ai/code · Anthropic's agent</li>
       <li><span class="text-white">OpenCode</span> — opencode.ai · Open-source alternative</li>
       <li><span class="text-white">OpenSpec</span> — spec-driven workflow layer</li>
     </ul>
+    </v-clicks>
     <div class="text-blue-400 font-semibold mb-3 mt-4">📋 Context Files</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li><span class="text-white">AGENTS.md</span> — universal agent context</li>
       <li><span class="text-white">CLAUDE.md</span> — Claude Code specific</li>
@@ -3048,16 +3468,20 @@ Steps 7-9: execute and ship. The development rhythm.
       <li><span class="text-white">ARCHITECTURE.md</span> — system design</li>
       <li><span class="text-white">TASKS.md</span> — atomic task list</li>
     </ul>
+    </v-clicks>
   </div>
   <div>
     <div class="text-yellow-400 font-semibold mb-3">🛠️ Infrastructure</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li><span class="text-white">GitHub Projects</span> — visual board</li>
       <li><span class="text-white">GitHub CLI (gh)</span> — issue automation</li>
       <li><span class="text-white">MCP Servers</span> — postgres, github, fetch</li>
       <li><span class="text-white">Claude Hooks</span> — lint, test on save</li>
     </ul>
+    </v-clicks>
     <div class="text-purple-400 font-semibold mb-3 mt-4">📚 Resources</div>
+    <v-clicks>
     <ul class="space-y-2 text-gray-300">
       <li>docs.anthropic.com/claude-code</li>
       <li>opencode.ai/docs</li>
@@ -3065,6 +3489,7 @@ Steps 7-9: execute and ship. The development rhythm.
       <li>cli.github.com/manual</li>
       <li>modelcontextprotocol.io</li>
     </ul>
+    </v-clicks>
   </div>
 </div>
 
@@ -3083,22 +3508,22 @@ layout: center
 # Key Takeaways
 
 <div class="grid grid-cols-2 gap-6 mt-8 text-sm max-w-2xl mx-auto">
-  <div class="text-center p-4 border border-gray-700 rounded-lg">
+  <div v-click class="text-center p-4 border border-gray-700 rounded-lg">
     <div class="text-3xl mb-2">📄</div>
     <div class="text-white font-semibold">Spec First, Always</div>
     <div class="text-gray-400 mt-1 text-xs">No spec = vibe coding in disguise. Every feature starts as a spec file.</div>
   </div>
-  <div class="text-center p-4 border border-gray-700 rounded-lg">
+  <div v-click class="text-center p-4 border border-gray-700 rounded-lg">
     <div class="text-3xl mb-2">🗂️</div>
     <div class="text-white font-semibold">Context is Infrastructure</div>
     <div class="text-gray-400 mt-1 text-xs">AGENTS.md is as important as your package.json. Treat it that way.</div>
   </div>
-  <div class="text-center p-4 border border-gray-700 rounded-lg">
+  <div v-click class="text-center p-4 border border-gray-700 rounded-lg">
     <div class="text-3xl mb-2">⚛️</div>
     <div class="text-white font-semibold">Atomic Tasks Win</div>
     <div class="text-gray-400 mt-1 text-xs">One task, one session, one commit. Context never gets lost.</div>
   </div>
-  <div class="text-center p-4 border border-gray-700 rounded-lg">
+  <div v-click class="text-center p-4 border border-gray-700 rounded-lg">
     <div class="text-3xl mb-2">🔍</div>
     <div class="text-white font-semibold">You Own Every Decision</div>
     <div class="text-gray-400 mt-1 text-xs">AI executes. You architect, review, and ship.</div>
@@ -3125,15 +3550,15 @@ class: text-center
 </div>
 
 <div class="grid grid-cols-3 gap-4 text-sm text-left max-w-2xl mx-auto">
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-gray-400 text-xs mb-1">Slides & Resources</div>
     <div class="text-white">github.com/coder71</div>
   </div>
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-gray-400 text-xs mb-1">Presenter</div>
     <div class="text-white">Owhab · Coder71 Limited</div>
   </div>
-  <div class="border border-gray-700 rounded p-3">
+  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-gray-400 text-xs mb-1">Workshop Repo</div>
     <div class="text-white">Shared after session</div>
   </div>
