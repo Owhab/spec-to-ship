@@ -20,7 +20,7 @@ const isFirstSlide = computed(() => nav.currentPage.value === 1)
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 6px 24px;
+  padding: 4px 24px;
   font-size: 11px;
   color: #6b7280;
   background: rgba(17, 24, 39, 0.85);
