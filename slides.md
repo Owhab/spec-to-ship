@@ -1259,6 +1259,222 @@ Three pillars: data, API, architecture. Encoded in AGENTS.md.
 -->
 
 ---
+layout: center
+---
+
+# Backend Tech Stack Checklist
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Language & Runtime</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Language chosen (Go, Node, Python, etc.)</li>
+      <li v-click>Runtime version pinned</li>
+      <li v-click>Package manager locked</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">Database & ORM</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>SQL vs NoSQL decision documented</li>
+      <li v-click>ORM/library selected (Prisma, GORM, etc.)</li>
+      <li v-click>Migration tooling in place</li>
+      <li v-click>Connection pooling configured</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">API & Auth</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>API framework chosen (Express, FastAPI, etc.)</li>
+      <li v-click>Auth strategy defined (JWT, OAuth2, sessions)</li>
+      <li v-click>Rate limiting configured</li>
+      <li v-click>Input validation & error handling contract</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-amber-400 font-semibold mb-2">Observability & Infrastructure</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Structured logging (JSON, request IDs)</li>
+      <li v-click>Metrics & monitoring (Prometheus, Datadog)</li>
+      <li v-click>Background jobs / queue system</li>
+      <li v-click>CI/CD pipeline defined</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  Document these decisions in <span class="text-white font-semibold">AGENTS.md</span> — your agent reads this before every task.
+</div>
+
+<!--
+Backend stack decisions are the foundation. Every agent task starts from AGENTS.md — if these decisions aren't documented, the agent guesses. And guesswork creates technical debt.
+-->
+
+---
+layout: center
+---
+
+# Frontend Tech Stack Checklist
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">Core Framework</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Framework chosen (React, Vue, Svelte, etc.)</li>
+      <li v-click>TypeScript vs JavaScript decided</li>
+      <li v-click>Meta-framework (Next.js, Nuxt, Remix)</li>
+      <li v-click>Routing strategy defined</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-green-400 font-semibold mb-2">State & Data</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>State management (Redux, Zustand, Pinia)</li>
+      <li v-click>Server state / caching (React Query, SWR)</li>
+      <li v-click>HTTP client (Axios, fetch, GraphQL client)</li>
+      <li v-click>Form handling & validation library</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">UI & Styling</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>UI component library (shadcn, MUI, PrimeVue)</li>
+      <li v-click>Styling solution (Tailwind, CSS-in-JS, modules)</li>
+      <li v-click>Design system tokens & theming</li>
+      <li v-click>Responsive & accessibility strategy</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Build, Test & Auth</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Build tool (Vite, Turbopack, Webpack)</li>
+      <li v-click>Testing framework (Vitest, Jest, Playwright)</li>
+      <li v-click>Auth client & token management</li>
+      <li v-click>Environment config strategy</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  The frontend stack is your agent's playground. Define it once in <span class="text-white font-semibold">AGENTS.md</span>, reuse forever.
+</div>
+
+<!--
+Frontend decisions are particularly important for agents because UI code has many moving parts. State management, styling approach, form handling — the agent needs these boundaries to produce consistent, maintainable code.
+-->
+
+---
+layout: center
+---
+
+# Application Architecture Patterns
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Monolithic</div>
+    <div class="text-gray-400 text-xs mb-2">Single deployable unit</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click><span class="text-green-400">Pro:</span> Simple to develop, test, deploy</li>
+      <li v-click><span class="text-red-400">Con:</span> Hard to scale teams & codebase</li>
+      <li v-click><span class="text-gray-500">Best for:</span> MVPs, small teams, tight deadlines</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">Microservices</div>
+    <div class="text-gray-400 text-xs mb-2">Independent deployable services</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click><span class="text-green-400">Pro:</span> Independent scaling & deployment</li>
+      <li v-click><span class="text-red-400">Con:</span> Network complexity, data consistency</li>
+      <li v-click><span class="text-gray-500">Best for:</span> Large teams, high scale, polyglot</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">Modular Monolith</div>
+    <div class="text-gray-400 text-xs mb-2">Bounded modules, single deploy</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click><span class="text-green-400">Pro:</span> Clean boundaries, simple ops</li>
+      <li v-click><span class="text-red-400">Con:</span> Requires discipline to maintain</li>
+      <li v-click><span class="text-gray-500">Best for:</span> Growing teams, future extraction</li>
+    </ul>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-amber-400 font-semibold mb-2">Event-Driven</div>
+    <div class="text-gray-400 text-xs mb-2">Async communication via events</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click><span class="text-green-400">Pro:</span> Loose coupling, async workflows</li>
+      <li v-click><span class="text-red-400">Con:</span> Debugging & ordering complexity</li>
+      <li v-click><span class="text-gray-500">Best for:</span> Event-heavy systems, real-time</li>
+    </ul>
+  </div>
+</div>
+
+<div v-click class="mt-4 border border-gray-700 rounded-lg p-3 text-sm text-center">
+  <span class="text-white font-semibold">Decision Criteria:</span>
+  <span class="text-gray-400">Team size · Complexity · Scale needs · Deployment velocity · Organizational structure</span>
+</div>
+
+<!--
+Architecture patterns: start simple, evolve as needed. The modular monolith is an underrated sweet spot — clean boundaries without operational complexity. Microservices aren't the default; they're the answer to a scaling problem.
+-->
+
+---
+layout: center
+---
+
+# Scaling Strategies
+
+<div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-blue-400 font-semibold mb-2">Horizontal Scaling</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Load balancer (Nginx, ALB, Envoy)</li>
+      <li v-click>Stateless application instances</li>
+      <li v-click>Container orchestration (K8s, ECS)</li>
+      <li v-click>Auto-scaling policies defined</li>
+    </ul>
+    <div v-click class="mt-2 text-xs text-gray-500 italic">Use when: Traffic is growing or highly variable</div>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-purple-400 font-semibold mb-2">Database Scaling</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Read replicas for query-heavy workloads</li>
+      <li v-click>Connection pooling (PgBouncer, ProxySQL)</li>
+      <li v-click>Sharding strategy for write-bound tables</li>
+      <li v-click>Index optimization & query monitoring</li>
+    </ul>
+    <div v-click class="mt-2 text-xs text-gray-500 italic">Use when: DB becomes the bottleneck</div>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-teal-400 font-semibold mb-2">Caching Layers</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>CDN for static assets & edge caching</li>
+      <li v-click>Application cache (Redis, Memcached)</li>
+      <li v-click>Database query result caching</li>
+      <li v-click>Cache invalidation strategy defined</li>
+    </ul>
+    <div v-click class="mt-2 text-xs text-gray-500 italic">Use when: Repeated expensive operations dominate</div>
+  </div>
+  <div v-click class="border border-gray-700 rounded-lg p-4">
+    <div class="text-amber-400 font-semibold mb-2">Async Processing</div>
+    <ul class="space-y-1 text-gray-300">
+      <li v-click>Message queue (RabbitMQ, Kafka, SQS)</li>
+      <li v-click>Background job workers</li>
+      <li v-click>Event sourcing for audit trails</li>
+      <li v-click>Dead letter queues & retry policies</li>
+    </ul>
+    <div v-click class="mt-2 text-xs text-gray-500 italic">Use when: Long-running or fire-and-forget tasks</div>
+  </div>
+</div>
+
+<div class="mt-6 text-center text-gray-400 text-sm">
+  Scale is a design constraint, not an afterthought. Encode these in <span class="text-white font-semibold">ARCHITECTURE.md</span>.
+</div>
+
+<!--
+Scaling isn't just about infrastructure — it's about architecture decisions made early. Stateless services, async processing, and caching layers are much harder to retrofit than to design upfront.
+-->
+
+---
 layout: section
 ---
 
