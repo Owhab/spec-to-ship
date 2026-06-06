@@ -2,7 +2,7 @@
 theme: seriph
 colorSchema: dark
 background: https://cover.sli.dev
-title: "Spec to Ship: Agentic Software Engineering"
+title: "Idea to Shop: Agentic Software Engineering"
 info: |
   Workshop on building production-ready software using Agentic Coding —
   from idea to deployment with Claude Code, OpenCode, and OpenSpec.
@@ -15,22 +15,25 @@ mdc: true
 clicks: true
 ---
 
-# Spec to Ship
+# Idea to Shop
 
 ## Agentic Software Engineering
 
-**From Idea → Architecture → Production — Without the Chaos**
+**From Concept → Architecture → Production — Without the Chaos**
 
-<div class="pt-12 text-gray-400">
-  Workshop · Coder71 Limited
+<div class="pt-10 flex justify-center gap-8 text-sm">
+  <div class="border border-gray-700 rounded-lg px-6 py-3">
+    <div class="text-gray-500 text-xs mb-1">Speaker</div>
+    <div class="text-white font-semibold">Abdul Owhab</div>
+  </div>
+  <div class="border border-gray-700 rounded-lg px-6 py-3">
+    <div class="text-gray-500 text-xs mb-1">Organized By</div>
+    <div class="text-white font-semibold">Coder71 Limited</div>
+  </div>
 </div>
 
 <!--
-Welcome everyone! Introduce yourself. Set expectations: this is a workshop, not a lecture. Audience will participate in a live build later.
--->
-
-<!--
-Welcome everyone! Introduce yourself. Set expectations: this is a workshop, not a lecture.
+Welcome everyone! Introduce yourself. Set expectations: this is a workshop, not a lecture. The audience will participate in a live build.
 -->
 
 ---
@@ -3771,17 +3774,9 @@ class: text-center
     <div class="text-white">github.com/coder71</div>
   </div>
   <div v-click class="border border-gray-700 rounded p-3">
-    <div class="text-gray-400 text-xs mb-1">Presenter</div>
-    <div class="text-white">Owhab · Coder71 Limited</div>
-  </div>
-  <div v-click class="border border-gray-700 rounded p-3">
     <div class="text-gray-400 text-xs mb-1">Workshop Repo</div>
     <div class="text-white">Shared after session</div>
   </div>
-</div>
-
-<div class="mt-12 text-gray-500 text-sm">
-  Spec to Ship — Agentic Software Engineering Workshop · Coder71 Limited
 </div>
 
 <!--
