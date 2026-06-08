@@ -2,7 +2,7 @@
 theme: seriph
 colorSchema: dark
 background: https://cover.sli.dev
-title: "Idea to Shop: Agentic Software Engineering"
+title: "Idea to Ship: Agentic Software Engineering"
 info: |
   Workshop on building production-ready software using Agentic Coding —
   from idea to deployment with Claude Code, OpenCode, and OpenSpec.
@@ -15,7 +15,7 @@ mdc: true
 clicks: true
 ---
 
-# Idea to Shop
+# Idea to Ship
 
 ## Agentic Software Engineering
 
